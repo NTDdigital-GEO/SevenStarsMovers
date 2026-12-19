@@ -26,6 +26,8 @@
 - [About](https://www.sevenstarsmovers.com/about/): Seven Stars Movers is an Asian-owned moving company in Fremont, CA, moving Bay Area apartments, homes and pianos with careful hands and an honest hourly bill.
 - [Free quote](https://www.sevenstarsmovers.com/quote/): Get a free moving quote from Seven Stars Movers in Fremont: five quick fields or a call, and you get a crew size, a truck and a written estimate. No obligation.
 - [Privacy Policy](https://www.sevenstarsmovers.com/privacy-policy/): How Seven Stars Movers handles what you send through this website: what the quote form collects, how we use it, who helps us handle it, and your choices.
+- [Terms of Service](https://www.sevenstarsmovers.com/terms-of-service/): Terms for using the Seven Stars Movers website: how website information, quote requests, written estimates and moving agreements work, plus our content rules.
+- [Accessibility](https://www.sevenstarsmovers.com/accessibility/): Seven Stars Movers aims for WCAG 2.1 AA on this website. See what we have done, what is not finished yet, and how to reach us by phone or email for help.
 
 ## 中文頁面
 
@@ -38,3 +40,5 @@
 - [關於我們](https://www.sevenstarsmovers.com/zh/about/): 七星搬運是以 Fremont 為基地的亞裔搬家公司，幫灣區家庭搬公寓、搬房子、搬鋼琴，始終守著一個承諾：手腳細心、帳單誠實、工作做完才走。
 - [免費報價](https://www.sevenstarsmovers.com/zh/quote/): 七星搬運免費搬家估價：填五個欄位或直接打電話，我們會建議人數和車型，並提供書面估價，不收任何費用、沒有義務。中文專線 (510) 255-6789。
 - [隱私權政策](https://www.sevenstarsmovers.com/zh/privacy-policy/): 七星搬運隱私權政策：說明本網站報價表單收集哪些資料、資料用途、哪些服務商會經手，以及您查詢、更正或刪除個人資料的方式。
+- [服務條款](https://www.sevenstarsmovers.com/zh/terms-of-service/): 七星搬運網站服務條款：說明網站資訊、報價需求、書面估價和搬家合約之間的關係，以及使用網站和網站內容的規定。
+- [無障礙聲明](https://www.sevenstarsmovers.com/zh/accessibility/): 七星搬運網站無障礙聲明：我們以 WCAG 2.1 AA 為目標，說明已經做到的項目、目前的不足，以及需要協助時如何用電話或電子郵件聯絡我們。

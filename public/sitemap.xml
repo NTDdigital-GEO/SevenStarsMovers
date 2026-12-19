@@ -126,4 +126,32 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sevenstarsmovers.com/zh/privacy-policy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sevenstarsmovers.com/privacy-policy/"/>
   </url>
+  <url>
+    <loc>https://www.sevenstarsmovers.com/terms-of-service/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sevenstarsmovers.com/terms-of-service/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sevenstarsmovers.com/zh/terms-of-service/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sevenstarsmovers.com/terms-of-service/"/>
+  </url>
+  <url>
+    <loc>https://www.sevenstarsmovers.com/zh/terms-of-service/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sevenstarsmovers.com/terms-of-service/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sevenstarsmovers.com/zh/terms-of-service/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sevenstarsmovers.com/terms-of-service/"/>
+  </url>
+  <url>
+    <loc>https://www.sevenstarsmovers.com/accessibility/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sevenstarsmovers.com/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sevenstarsmovers.com/zh/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sevenstarsmovers.com/accessibility/"/>
+  </url>
+  <url>
+    <loc>https://www.sevenstarsmovers.com/zh/accessibility/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sevenstarsmovers.com/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sevenstarsmovers.com/zh/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sevenstarsmovers.com/accessibility/"/>
+  </url>
 </urlset>

@@ -183,6 +183,42 @@
         "title": "隱私權政策｜七星搬運",
         "description": "七星搬運隱私權政策：說明本網站報價表單收集哪些資料、資料用途、哪些服務商會經手，以及您查詢、更正或刪除個人資料的方式。"
       }
+    },
+    {
+      "key": "terms-of-service",
+      "og": "hero-video-poster.jpg",
+      "ogKey": "home",
+      "band": false,
+      "en": {
+        "path": "/terms-of-service/",
+        "nav": "Terms of Service",
+        "title": "Terms of Service — Seven Stars Movers",
+        "description": "Terms for using the Seven Stars Movers website: how website information, quote requests, written estimates and moving agreements work, plus our content rules."
+      },
+      "zh": {
+        "path": "/zh/terms-of-service/",
+        "nav": "服務條款",
+        "title": "服務條款｜七星搬運",
+        "description": "七星搬運網站服務條款：說明網站資訊、報價需求、書面估價和搬家合約之間的關係，以及使用網站和網站內容的規定。"
+      }
+    },
+    {
+      "key": "accessibility",
+      "og": "hero-video-poster.jpg",
+      "ogKey": "home",
+      "band": false,
+      "en": {
+        "path": "/accessibility/",
+        "nav": "Accessibility",
+        "title": "Accessibility — Seven Stars Movers",
+        "description": "Seven Stars Movers aims for WCAG 2.1 AA on this website. See what we have done, what is not finished yet, and how to reach us by phone or email for help."
+      },
+      "zh": {
+        "path": "/zh/accessibility/",
+        "nav": "無障礙聲明",
+        "title": "無障礙聲明｜七星搬運",
+        "description": "七星搬運網站無障礙聲明：我們以 WCAG 2.1 AA 為目標，說明已經做到的項目、目前的不足，以及需要協助時如何用電話或電子郵件聯絡我們。"
+      }
     }
   ]
 }

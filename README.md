@@ -14,6 +14,8 @@ Every page has its own address, and each English page has a Chinese twin under `
 | About | `/about/` | `/zh/about/` |
 | Free quote | `/quote/` | `/zh/quote/` |
 | Privacy Policy | `/privacy-policy/` | `/zh/privacy-policy/` |
+| Terms of Service | `/terms-of-service/` | `/zh/terms-of-service/` |
+| Accessibility | `/accessibility/` | `/zh/accessibility/` |
 
 Sections of the services page have their own anchors: `#long-distance`, `#local`, `#small-business`,
 `#piano`, `#large-items`, `#junk-removal`. Old one-page links such as `/#rates` or `/#zh-about` are
@@ -123,9 +125,10 @@ here, redirect `sevenstarsmovers.com` to `www`.
 - Confirm with the client: the founder's name, years in business, how travel to the first address is
   billed, and quote reply time (these were removed from the pages until confirmed).
 - Turn on quote email (above) and add the GA4 / Google Ads IDs.
-- Have the client review the Privacy Policy (`/privacy-policy/`, `/zh/privacy-policy/`). Its Google Analytics and
-  Google Ads paragraphs appear by themselves once those IDs are in `src/site.json` (the `<!--if:ga4-->` and
-  `<!--if:ads-->` blocks in the page source). Terms of Service and Accessibility are named in the footer
-  but have no pages yet.
+- Have the client review the Privacy Policy, Terms of Service and Accessibility pages. The Privacy Policy's
+  Google Analytics and Google Ads paragraphs appear by themselves once those IDs are in `src/site.json`
+  (the `<!--if:ga4-->` and `<!--if:ads-->` blocks in the page source). The Terms cover the website only;
+  the real moving terms are in the client's written estimate and moving agreement.
+- Add captions to the videos (the Accessibility page lists their absence as a known limitation).
 - After launch: submit `sitemap.xml` in Google Search Console, run PageSpeed Insights on the home and
   rates pages, and review Cloudflare's AI crawler settings so AI search can read the site.

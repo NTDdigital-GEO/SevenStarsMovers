@@ -196,7 +196,9 @@ function firstScreen(content) {
 }
 
 function body(lang, path, key, altHref, content) {
+  const skip = lang === "zh" ? "跳到主要內容" : "Skip to main content";
   return `<body>
+<a class="skip" href="#main">${skip}</a>
 ${sprite}
 ${partial(lang, "top")}
 ${header(lang, path, altHref)}
