@@ -22,7 +22,10 @@ const decode = (s) => s.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&
 const text = (h) => decode(h.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 const partial = (lang, name) => read(src("partials", lang, `${name}.html`)).trimEnd();
 const sprite = read(src("partials", "sprite.svg")).trimEnd();
-const ogImage = (p) => `/assets/img/og/og-${p.key}.jpg`;
+const ogImage = (p) => `/assets/img/og/og-${p.ogKey || p.key}.jpg`;
+// <!--if:ga4-->…<!--/if:ga4-->, <!--if:ads-->…, <!--if:!ga4-->…: kept only when site.json analytics match
+const flags = { ga4: !!(site.analytics && site.analytics.ga4), ads: !!(site.analytics && site.analytics.ga4 && site.analytics.adsLeadSendTo) };
+const conditionals = (h) => h.replace(/<!--if:(!?)(\w+)-->\n?([\s\S]*?)<!--\/if:\1\2-->\n?/g, (m, not, k, body) => (!!flags[k] !== !!not ? body : ""));
 
 function write(path, body) {
   const file = out(path.replace(/^\//, ""), path.endsWith("/") ? "index.html" : "");
@@ -217,15 +220,15 @@ function check(where, html) {
     if (!id || (!id.startsWith("i-") && id !== "logo" && !new RegExp(` id="${id}"`).test(html))) problems.push(`${where}: link to missing #${id}`);
   }
   for (const m of html.matchAll(/(?:src|href|poster|data-src)="(\/(?:assets|css|js)\/[^"#?]+)"/g)) if (!existsSync(out(m[1].slice(1)))) problems.push(`${where}: missing file ${m[1]}`);
-  if (/class="tbd"|To confirm with client|需向客戶確認/.test(html)) problems.push(`${where}: internal note left on the page`);
+  if (/class="tbd"|To confirm with client|需向客戶確認|<!--\/?if:/.test(html)) problems.push(`${where}: internal note or unprocessed if-block left on the page`);
 }
 
 for (const page of site.pages) {
   for (const lang of LANGS) {
     const other = lang === "en" ? "zh" : "en";
     const p = page[lang];
-    let content = read(src("pages", lang, `${page.key}.html`));
-    if (!content.includes("<div data-band></div>")) problems.push(`${lang}/${page.key}: no <div data-band></div>`);
+    let content = conditionals(read(src("pages", lang, `${page.key}.html`)));
+    if (page.band !== false && !content.includes("<div data-band></div>")) problems.push(`${lang}/${page.key}: no <div data-band></div>`);
     content = firstScreen(content.replace("<div data-band></div>", partial(lang, "band")));
     const canonical = O + p.path;
     const html =

@@ -15,7 +15,21 @@
     "addressRegion": "CA",
     "postalCode": "94538",
     "permit": "200885",
-    "areaServed": ["Fremont", "Newark", "Union City", "Hayward", "Milpitas", "San Jose", "Santa Clara", "Sunnyvale", "Cupertino", "Palo Alto", "San Mateo", "Oakland", "San Francisco"],
+    "areaServed": [
+      "Fremont",
+      "Newark",
+      "Union City",
+      "Hayward",
+      "Milpitas",
+      "San Jose",
+      "Santa Clara",
+      "Sunnyvale",
+      "Cupertino",
+      "Palo Alto",
+      "San Mateo",
+      "Oakland",
+      "San Francisco"
+    ],
     "priceRange": "$100–$135 per hour",
     "sameAs": [
       "https://www.yelp.com/biz/seven-stars-movers-cupertino",
@@ -25,76 +39,150 @@
   },
   "pages": [
     {
-      "key": "home", "og": "hero-video-poster.jpg",
-      "en": { "path": "/", "nav": "Home",
+      "key": "home",
+      "og": "hero-video-poster.jpg",
+      "en": {
+        "path": "/",
+        "nav": "Home",
         "title": "Seven Stars Movers — Fremont & Bay Area movers, $100/hr",
-        "description": "Licensed Fremont movers: 2 movers and a 26-ft truck for $100/hr, 2-hour minimum, free packing materials and furniture assembly. Rated 5.0 on Yelp." },
-      "zh": { "path": "/zh/", "nav": "首頁",
+        "description": "Licensed Fremont movers: 2 movers and a 26-ft truck for $100/hr, 2-hour minimum, free packing materials and furniture assembly. Rated 5.0 on Yelp."
+      },
+      "zh": {
+        "path": "/zh/",
+        "nav": "首頁",
         "title": "七星搬運｜Fremont 灣區搬家，每小時 $100 起",
-        "description": "七星搬運：Fremont 灣區搬家公司，2 位師傅＋26 呎卡車每小時 $100，最低 2 小時，搬家材料免費、家具免費拆裝，Yelp 5.0 分，全程中文溝通。" }
+        "description": "七星搬運：Fremont 灣區搬家公司，2 位師傅＋26 呎卡車每小時 $100，最低 2 小時，搬家材料免費、家具免費拆裝，Yelp 5.0 分，全程中文溝通。"
+      }
     },
     {
-      "key": "services", "og": "crew-truck.webp",
-      "en": { "path": "/services/", "nav": "Services",
+      "key": "services",
+      "og": "crew-truck.webp",
+      "en": {
+        "path": "/services/",
+        "nav": "Services",
         "title": "Moving services: long-distance, local, piano & more — Seven Stars Movers",
-        "description": "Seven Stars Movers services: Bay Area local moves, long-distance moves to 40+ states, small business moves, pianos, large and valuable items, and junk removal." },
-      "zh": { "path": "/zh/services/", "nav": "服務項目",
+        "description": "Seven Stars Movers services: Bay Area local moves, long-distance moves to 40+ states, small business moves, pianos, large and valuable items, and junk removal."
+      },
+      "zh": {
+        "path": "/zh/services/",
+        "nav": "服務項目",
         "title": "服務項目｜長途搬運、本地搬家、鋼琴搬運｜七星搬運",
-        "description": "七星搬運服務項目：灣區本地搬家、全美 40 多州長途搬運、小商家搬遷、鋼琴搬運、大型與貴重物品，以及搬家後的廢舊物品回收、捐贈與清運。" }
+        "description": "七星搬運服務項目：灣區本地搬家、全美 40 多州長途搬運、小商家搬遷、鋼琴搬運、大型與貴重物品，以及搬家後的廢舊物品回收、捐贈與清運。"
+      }
     },
     {
-      "key": "rates", "og": "crew-hero.webp",
-      "en": { "path": "/rates/", "nav": "Rates",
+      "key": "rates",
+      "og": "crew-hero.webp",
+      "en": {
+        "path": "/rates/",
+        "nav": "Rates",
         "title": "Moving rates — Seven Stars Movers",
-        "description": "Seven Stars Movers rates: Economy $100/hr for 2 movers and a 26-ft truck, Standard $135/hr for 3 movers. 2-hour minimum, free packing materials, no hidden fees." },
-      "zh": { "path": "/zh/rates/", "nav": "收費方案",
+        "description": "Seven Stars Movers rates: Economy $100/hr for 2 movers and a 26-ft truck, Standard $135/hr for 3 movers. 2-hour minimum, free packing materials, no hidden fees."
+      },
+      "zh": {
+        "path": "/zh/rates/",
+        "nav": "收費方案",
         "title": "收費方案｜七星搬運",
-        "description": "七星搬運收費方案：經濟方案 2 位師傅＋26 呎卡車每小時 $100，標準方案 3 位師傅每小時 $135，最低 2 小時，搬家材料免費，不加價、沒有隱藏費用。" }
+        "description": "七星搬運收費方案：經濟方案 2 位師傅＋26 呎卡車每小時 $100，標準方案 3 位師傅每小時 $135，最低 2 小時，搬家材料免費，不加價、沒有隱藏費用。"
+      }
     },
     {
-      "key": "local-moving", "og": "job-3.jpg",
-      "en": { "path": "/local-moving/", "nav": "Local & California moves",
+      "key": "local-moving",
+      "og": "job-3.jpg",
+      "en": {
+        "path": "/local-moving/",
+        "nav": "Local & California moves",
         "title": "Local & California long-distance movers — Seven Stars Movers",
-        "description": "Bay Area and California moves from Fremont: apartments, houses, storage units and U-Box unloads. Every piece wrapped, furniture rebuilt, from $100 an hour." },
-      "zh": { "path": "/zh/local-moving/", "nav": "本地與加州搬家",
+        "description": "Bay Area and California moves from Fremont: apartments, houses, storage units and U-Box unloads. Every piece wrapped, furniture rebuilt, from $100 an hour."
+      },
+      "zh": {
+        "path": "/zh/local-moving/",
+        "nav": "本地與加州搬家",
         "title": "灣區本地搬家與加州長途｜七星搬運",
-        "description": "灣區本地搬家與加州長途：公寓、聯排別墅、獨立屋、倉庫和 U-Box 卸貨都能搬，每件家具都包好、拆開的家具在新家裝回，每小時 $100 起。" }
+        "description": "灣區本地搬家與加州長途：公寓、聯排別墅、獨立屋、倉庫和 U-Box 卸貨都能搬，每件家具都包好、拆開的家具在新家裝回，每小時 $100 起。"
+      }
     },
     {
-      "key": "piano-moving", "og": "piano-crew.webp",
-      "en": { "path": "/piano-moving/", "nav": "Piano moving",
+      "key": "piano-moving",
+      "og": "piano-crew.webp",
+      "en": {
+        "path": "/piano-moving/",
+        "nav": "Piano moving",
         "title": "Piano movers in Fremont & the Bay Area — Seven Stars Movers",
-        "description": "Bay Area piano movers for uprights, baby grands and collector instruments. We measure every doorway, strap the piano to a board and set it up before we leave." },
-      "zh": { "path": "/zh/piano-moving/", "nav": "鋼琴搬運",
+        "description": "Bay Area piano movers for uprights, baby grands and collector instruments. We measure every doorway, strap the piano to a board and set it up before we leave."
+      },
+      "zh": {
+        "path": "/zh/piano-moving/",
+        "nav": "鋼琴搬運",
         "title": "灣區鋼琴搬運｜七星搬運",
-        "description": "灣區鋼琴搬運：立式鋼琴、小三角、收藏級名琴都能搬。先量好每個門框，鋼琴固定在鋼琴板上運送，到新家放好、組裝完才離開。" }
+        "description": "灣區鋼琴搬運：立式鋼琴、小三角、收藏級名琴都能搬。先量好每個門框，鋼琴固定在鋼琴板上運送，到新家放好、組裝完才離開。"
+      }
     },
     {
-      "key": "last-minute-movers", "og": "hero-video-poster.jpg",
-      "en": { "path": "/last-minute-movers/", "nav": "Last-minute movers",
+      "key": "last-minute-movers",
+      "og": "hero-video-poster.jpg",
+      "en": {
+        "path": "/last-minute-movers/",
+        "nav": "Last-minute movers",
         "title": "Last-minute movers in Fremont & San Jose — Seven Stars Movers",
-        "description": "Last-minute movers in Fremont, San Jose and the Bay Area. Call and we check today's schedule while you're on the phone, and tell you straight away if we can't." },
-      "zh": { "path": "/zh/last-minute-movers/", "nav": "臨時搬家",
+        "description": "Last-minute movers in Fremont, San Jose and the Bay Area. Call and we check today's schedule while you're on the phone, and tell you straight away if we can't."
+      },
+      "zh": {
+        "path": "/zh/last-minute-movers/",
+        "nav": "臨時搬家",
         "title": "臨時搬家｜Fremont、聖荷西｜七星搬運",
-        "description": "臨時要搬家？七星搬運在 Fremont、聖荷西和灣區各地都能幫您排。現在打電話，我們在電話中直接查今天和這幾天的時段，排不上也會馬上說。" }
+        "description": "臨時要搬家？七星搬運在 Fremont、聖荷西和灣區各地都能幫您排。現在打電話，我們在電話中直接查今天和這幾天的時段，排不上也會馬上說。"
+      }
     },
     {
-      "key": "about", "og": "team-yellow.webp",
-      "en": { "path": "/about/", "nav": "About",
+      "key": "about",
+      "og": "team-yellow.webp",
+      "en": {
+        "path": "/about/",
+        "nav": "About",
         "title": "About Seven Stars Movers — Fremont, CA",
-        "description": "Seven Stars Movers is an Asian-owned moving company in Fremont, CA, moving Bay Area apartments, homes and pianos with careful hands and an honest hourly bill." },
-      "zh": { "path": "/zh/about/", "nav": "關於我們",
+        "description": "Seven Stars Movers is an Asian-owned moving company in Fremont, CA, moving Bay Area apartments, homes and pianos with careful hands and an honest hourly bill."
+      },
+      "zh": {
+        "path": "/zh/about/",
+        "nav": "關於我們",
         "title": "關於七星搬運｜Fremont",
-        "description": "七星搬運是以 Fremont 為基地的亞裔搬家公司，幫灣區家庭搬公寓、搬房子、搬鋼琴，始終守著一個承諾：手腳細心、帳單誠實、工作做完才走。" }
+        "description": "七星搬運是以 Fremont 為基地的亞裔搬家公司，幫灣區家庭搬公寓、搬房子、搬鋼琴，始終守著一個承諾：手腳細心、帳單誠實、工作做完才走。"
+      }
     },
     {
-      "key": "quote", "og": "hero-video-poster.jpg",
-      "en": { "path": "/quote/", "nav": "Free quote",
+      "key": "quote",
+      "og": "hero-video-poster.jpg",
+      "en": {
+        "path": "/quote/",
+        "nav": "Free quote",
         "title": "Free moving quote — Seven Stars Movers",
-        "description": "Get a free moving quote from Seven Stars Movers in Fremont: five quick fields or a call, and you get a crew size, a truck and a written estimate. No obligation." },
-      "zh": { "path": "/zh/quote/", "nav": "免費報價",
+        "description": "Get a free moving quote from Seven Stars Movers in Fremont: five quick fields or a call, and you get a crew size, a truck and a written estimate. No obligation."
+      },
+      "zh": {
+        "path": "/zh/quote/",
+        "nav": "免費報價",
         "title": "免費搬家估價｜七星搬運",
-        "description": "七星搬運免費搬家估價：填五個欄位或直接打電話，我們會建議人數和車型，並提供書面估價，不收任何費用、沒有義務。中文專線 (510) 255-6789。" }
+        "description": "七星搬運免費搬家估價：填五個欄位或直接打電話，我們會建議人數和車型，並提供書面估價，不收任何費用、沒有義務。中文專線 (510) 255-6789。"
+      }
+    },
+    {
+      "key": "privacy-policy",
+      "og": "hero-video-poster.jpg",
+      "ogKey": "home",
+      "band": false,
+      "en": {
+        "path": "/privacy-policy/",
+        "nav": "Privacy Policy",
+        "title": "Privacy Policy — Seven Stars Movers",
+        "description": "How Seven Stars Movers handles what you send through this website: what the quote form collects, how we use it, who helps us handle it, and your choices."
+      },
+      "zh": {
+        "path": "/zh/privacy-policy/",
+        "nav": "隱私權政策",
+        "title": "隱私權政策｜七星搬運",
+        "description": "七星搬運隱私權政策：說明本網站報價表單收集哪些資料、資料用途、哪些服務商會經手，以及您查詢、更正或刪除個人資料的方式。"
+      }
     }
   ]
 }
