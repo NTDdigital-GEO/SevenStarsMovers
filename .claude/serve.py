@@ -1,6 +1,6 @@
 # Local preview server with caching off, so edits show on reload.
 import http.server, functools, os, sys
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public')
 class H(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')

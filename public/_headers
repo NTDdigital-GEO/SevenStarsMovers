@@ -1,0 +1,4 @@
+# Keeps this preview out of search results until the client approves the copy.
+# Delete the two lines below when the site goes live.
+/*
+  X-Robots-Tag: noindex

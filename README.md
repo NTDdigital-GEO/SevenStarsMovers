@@ -15,20 +15,57 @@ A bright, bilingual (English / 繁體中文) redesign of sevenstarsmovers.com, b
 
 ## Files
 
-- `index.html` — all views, shared header, quote band and footer. The logo is the original
-  red Seven Stars mark from the old site, inlined as an SVG symbol (`assets/logo.svg` is the source).
-- `css/site.css` — styles. Brand red `#E31E26` (from the logo), sunny yellow `#FFD23F`.
-- `js/site.js` — view switching, language switch, hero video controls, demo form handling.
-- `assets/img/` — real job and team photos.
+Everything in `public/` is the website, and only `public/` is deployed.
+
+- `public/index.html` — all views, shared header, quote band and footer. The logo is the original
+  red Seven Stars mark from the old site, inlined as an SVG symbol (`public/assets/logo.svg` is the source).
+- `public/css/site.css` — styles. Brand red `#E31E26` (from the logo), sunny yellow `#FFD23F`.
+- `public/js/site.js` — view switching, language switch, hero video controls, demo form handling.
+- `public/assets/img/` — real job and team photos.
+- `public/_headers` — response headers for the live site (currently `noindex`, see below).
 - Videos stream from the client's Wix media CDN (`video.wixstatic.com`).
+- `cloudflare.config.ts`, `package.json` — Cloudflare deploy setup.
 
 ## Preview
 
 ```bash
-python3 .claude/serve.py 8766
+npm run preview
 ```
 
 Then open http://localhost:8766.
+
+## Deploy to Cloudflare
+
+Live at https://sevenstarsmovers.ntd-digital-geo.workers.dev. It runs as the `sevenstarsmovers` Worker,
+static files only, in the **NTD Digital GEO** Cloudflare account. Deploys use Cloudflare's `cf` CLI
+(Node.js 22.19 or later).
+
+Once per computer:
+
+```bash
+npm install
+```
+
+```bash
+npx cf auth login
+```
+
+`cf auth login` opens the browser to sign in to Cloudflare. `cf` keeps its own login and does not
+reuse a Wrangler one. `npx cf auth whoami` shows who is signed in.
+
+Then, after each change:
+
+```bash
+npm run deploy
+```
+
+This uploads `public/` and switches all traffic to the new version. To check what would be
+uploaded without changing anything, run `npx cf deploy ./public --dry-run`. Settings (Worker name,
+account, workers.dev URL) live in `cloudflare.config.ts`. For CI, set `CLOUDFLARE_API_TOKEN`; the
+account ID is already in the config.
+
+Search engines are told not to index the site (`X-Robots-Tag: noindex` in `public/_headers`),
+so this preview does not compete with sevenstarsmovers.com. Delete those lines when it goes live.
 
 ## Before going live
 
@@ -36,3 +73,4 @@ Then open http://localhost:8766.
 - Yellow "to confirm" marks: how travel to the first address is billed, quote reply time,
   years in business (10+ or 14), owner name, and owner and Mia portraits.
 - Privacy Policy, Terms and Accessibility pages are not linked yet.
+- Remove the `noindex` rule in `public/_headers`, and add the client's domain to the Worker.
