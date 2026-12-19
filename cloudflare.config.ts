@@ -21,6 +21,7 @@ export default defineConfig({
     //   }),
     // },
     workersDev: true,
-    previewUrls: false,
+    // Preview branches get their own workers.dev URL (public, but marked noindex).
+    previewUrls: true,
   },
 });

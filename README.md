@@ -106,8 +106,9 @@ npm run deploy
 This builds the pages, bundles the Worker and uploads `public/` as static files. Settings live in
 `cloudflare.config.ts`. For CI, set `CLOUDFLARE_API_TOKEN`.
 
-Preview branches in Workers Builds need the preview command `npm run build && npx cf previews deploy`
-(the older `npx cf previews deploy ./public` no longer works now that the site has a Worker).
+Pushes to any other branch build a preview (preview command `npm run build && npx cf previews deploy`)
+with its own workers.dev address, shown under the Worker's **Previews** in the dashboard. Preview
+addresses are public but marked noindex; `previewUrls` in `cloudflare.config.ts` turns them on or off.
 
 ### Search engines
 
