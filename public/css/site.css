@@ -108,17 +108,32 @@ nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--r
 .seal small{font-size:12px;font-weight:700}
 
 /* full-bleed video hero */
-.hero.full{position:relative;padding:0;background:#cfe3f3;overflow:hidden}
+.hero.full{position:relative;padding:0;background:#1d2733;overflow:hidden}
 .hero.full .bg{position:absolute;inset:0}
 .hero.full .bg video{width:100%;height:100%;object-fit:cover}
-.hero.full .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,232,.55) 0%,rgba(255,250,232,0) 55%);pointer-events:none}
+.hero.full .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,26,.72) 0%,rgba(12,16,26,.5) max(38%,600px),rgba(12,16,26,0) max(68%,900px)),linear-gradient(0deg,rgba(12,16,26,.3) 0%,rgba(12,16,26,0) 28%);pointer-events:none}
 .hero.full .vctl{z-index:2;top:auto;bottom:20px;right:max(20px,4vw)}
 .hero.full .wrap{position:relative;z-index:1;min-height:min(84vh,760px);display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:48px 56px}
-.panel{background:rgba(255,255,255,.96);border-radius:28px;padding:clamp(24px,3vw,40px);max-width:620px;box-shadow:0 20px 60px rgba(20,40,60,.18)}
+/* text sits straight on the video: no card, white type over a soft shade on the left only */
+.panel{max-width:600px}
 .panel h1{margin:16px 0 16px}
 .panel .lead{margin-bottom:24px;font-size:17px}
 .panel .trust{margin-top:22px}
-.hero.full .float{position:relative;left:auto;bottom:auto;align-self:flex-end;max-width:320px;margin-bottom:56px}
+@media (min-width:901px){
+  .panel{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .panel h1{font-size:clamp(40px,4.2vw,58px)}
+  .panel .lead{color:#fff;font-weight:500;max-width:500px}
+  .panel .kick{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .panel .kick svg,.panel .trust svg{color:var(--sun)}
+  .panel .btn{text-shadow:none}
+  .panel .btn.line{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.75)}
+  .panel .btn.line:hover{background:#fff;color:var(--ink);border-color:#fff}
+}
+/* review moved out of the video, into a strip under the stats */
+.qstrip{background:var(--sun-xl);border-bottom:1px solid var(--line)}
+.qstrip .wrap{margin-block:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding-block:22px;text-align:center}
+.qstrip blockquote{margin:0;font-size:18px;font-weight:600;line-height:1.5}
+.qstrip cite{font-style:normal;font-size:14px;font-weight:600;color:var(--mut)}
 
 /* stat band */
 .stats{background:var(--red);color:#fff}
@@ -306,9 +321,11 @@ header.site.tight .brand small{display:none}
   .hero.full .bg{position:relative;aspect-ratio:16/9}
   .hero.full .bg::after{display:none}
   .hero.full .vctl{bottom:auto;top:14px}
-  .hero.full .wrap{display:block;min-height:0;padding-block:0 36px}
-  .panel{margin-top:-28px;max-width:none}
-  .hero.full .float{margin:20px 0 0;max-width:none;box-shadow:var(--sh)}
+  .hero.full{background:#fff}
+  .hero.full .wrap{display:block;min-height:0;padding-block:28px 36px}
+  .panel{max-width:none}
+  .qstrip .wrap{flex-direction:column;gap:6px}
+  .qstrip blockquote{font-size:17px}
 }
 @media (max-width:640px){
   .g4{grid-template-columns:minmax(0,1fr)}
