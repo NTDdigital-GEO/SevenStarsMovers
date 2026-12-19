@@ -37,6 +37,8 @@
 <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
@@ -55,15 +57,39 @@
    <span class="zh"><b>七星搬運</b><small>Seven Stars Movers · Fremont</small></span>
   </a>
   <nav class="main" id="nav" aria-label="Main">
-   <a class="en" href="#rates">Rates</a>
-   <a class="en" href="#local-moving">Local &amp; CA moves</a>
+   <a class="en" href="#home">Home</a>
+   <div class="dd en">
+    <button class="ddb" type="button" aria-expanded="false" aria-controls="dd-en">Services<svg aria-hidden="true"><use href="#i-down"/></svg></button>
+    <div class="ddm" id="dd-en">
+     <a href="#services">All services</a>
+     <a href="#long-distance">Long-distance moving</a>
+     <a href="#local-moving">Local &amp; California moves</a>
+     <a href="#small-business">Small business moves</a>
+     <a href="#piano-moving">Piano moving</a>
+     <a href="#large-items">Large &amp; valuable items</a>
+     <a href="#junk-removal">Junk removal</a>
+     <a href="#last-minute-movers">Last-minute movers</a>
+    </div>
+   </div>
    <a class="en" href="#piano-moving">Piano moving</a>
-   <a class="en" href="#last-minute-movers">Last-minute</a>
+   <a class="en" href="#rates">Rates</a>
    <a class="en" href="#about">About</a>
-   <a class="zh" href="#zh-rates">收費方案</a>
-   <a class="zh" href="#zh-local-moving">本地與加州搬家</a>
+   <a class="zh" href="#zh">首頁</a>
+   <div class="dd zh">
+    <button class="ddb" type="button" aria-expanded="false" aria-controls="dd-zh">服務項目<svg aria-hidden="true"><use href="#i-down"/></svg></button>
+    <div class="ddm" id="dd-zh">
+     <a href="#zh-services">全部服務</a>
+     <a href="#zh-long-distance">長途搬運</a>
+     <a href="#zh-local-moving">本地與加州搬家</a>
+     <a href="#zh-small-business">小商家搬遷</a>
+     <a href="#zh-piano-moving">鋼琴搬運</a>
+     <a href="#zh-large-items">大型與貴重物品</a>
+     <a href="#zh-junk-removal">廢舊物品處置</a>
+     <a href="#zh-last-minute-movers">臨時搬家</a>
+    </div>
+   </div>
    <a class="zh" href="#zh-piano-moving">鋼琴搬運</a>
-   <a class="zh" href="#zh-last-minute-movers">臨時搬家</a>
+   <a class="zh" href="#zh-rates">收費方案</a>
    <a class="zh" href="#zh-about">關於我們</a>
   </nav>
   <div class="hact">
@@ -164,12 +190,14 @@
  </section>
  <section class="band sun">
   <div class="wrap">
-   <div class="head"><h2>What we move</h2></div>
-   <div class="grid g4">
-    <a class="svc" href="#local-moving"><img src="assets/img/truck-loaded.jpg" alt="A neatly loaded moving truck" loading="lazy"><div><h3>Local &amp; California moves</h3><p>Apartments, houses, storage units and U-Box unloads across the Bay Area, plus moves to LA, San Diego and Sacramento.</p><span>Local moving →</span></div></a>
-    <a class="svc" href="#piano-moving"><img src="assets/img/piano-arrive.jpg" alt="A wrapped grand piano arriving in its new room" loading="lazy"><div><h3>Piano moving</h3><p>Uprights to concert grands: doorways measured, legs removed, piano strapped to a piano board, rebuilt in place.</p><span>Piano moving →</span></div></a>
-    <a class="svc" href="#last-minute-movers"><img src="assets/img/stairs-carry.jpg" alt="Movers carrying furniture down outdoor stairs" loading="lazy"><div><h3>Last-minute moves</h3><p>Lease ending, crew cancelled, storage pickup tomorrow: call and we'll tell you what we can do this week.</p><span>Last-minute movers →</span></div></a>
-    <a class="svc" href="#rates"><img src="assets/img/job-4.jpg" alt="Crew loading furniture onto the truck lift" loading="lazy"><div><h3>Junk removal &amp; extras</h3><p>Old furniture and boxes hauled away, dump fee at actual cost with the receipt. Packing help available.</p><span>See rates →</span></div></a>
+   <div class="head"><h2>Our services</h2><p>Six ways we help, all with the same careful crew. <a class="more" href="#services">See all services →</a></p></div>
+   <div class="grid g3">
+    <a class="svc" href="#long-distance"><img src="assets/img/job-truck-packed.jpg" alt="A truck packed floor to ceiling for a long-distance move" loading="lazy"><div><h3>Long-distance moving</h3><p>Moves to more than 40 states, planned around you and delivered safely.</p><span>Long-distance moving →</span></div></a>
+    <a class="svc" href="#local-moving"><img src="assets/img/job-ramp-wheel.jpg" alt="A mover wheeling wrapped furniture up the truck ramp" loading="lazy"><div><h3>Local &amp; California moves</h3><p>Apartments, houses, storage units and U-Box unloads across the Bay Area, plus moves to LA, San Diego and Sacramento.</p><span>Local moving →</span></div></a>
+    <a class="svc" href="#small-business"><img src="assets/img/job-office-desk.jpg" alt="An office desk wrapped for the move" loading="lazy"><div><h3>Small business moves</h3><p>Offices, shops, schools and restaurants, moved quickly and efficiently.</p><span>Small business moves →</span></div></a>
+    <a class="svc" href="#piano-moving"><img src="assets/img/job-pianos-truck.jpg" alt="Two pianos padded and strapped inside the truck" loading="lazy"><div><h3>Piano moving</h3><p>Uprights to concert grands: doorways measured, a climate-controlled truck, rebuilt in place.</p><span>Piano moving →</span></div></a>
+    <a class="svc" href="#large-items"><img src="assets/img/job-glass-cabinet.jpg" alt="A glass-front cabinet fully wrapped" loading="lazy"><div><h3>Large &amp; valuable items</h3><p>Custom beds, fine wood furniture and appliances, wrapped so nothing is bumped or scratched.</p><span>Large items →</span></div></a>
+    <a class="svc" href="#junk-removal"><img src="assets/img/job-cleared-room.jpg" alt="An emptied room with an old shelving unit taken apart" loading="lazy"><div><h3>Junk removal</h3><p>Recycling, donation help and junk hauling after your move. Dump fee at actual cost with the receipt.</p><span>Junk removal →</span></div></a>
    </div>
   </div>
  </section>
@@ -193,8 +221,99 @@
     <details><summary>Are you licensed and insured?</summary><p>Yes. Seven Stars Movers holds California BHGS household goods permit #200885, and basic moving insurance is included. Ask us about added protection for high-value items.</p></details>
     <details><summary>Do your movers speak English?</summary><p>Your move coordinator handles everything in English by phone and text, and confirms the plan in writing so nothing is lost on move day. Many of our crew members also speak Mandarin.</p></details>
     <details><summary>Can you move me this week?</summary><p>Often, yes. Call (510) 606-6789 and we'll check the schedule while you're on the phone.</p></details>
-    <details><summary>Which areas do you serve?</summary><p>Fremont, Newark, Union City, Hayward, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino, Palo Alto, San Mateo, Oakland, San Francisco and the rest of the Bay Area, plus moves within California.</p></details>
+    <details><summary>Which areas do you serve?</summary><p>Fremont, Newark, Union City, Hayward, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino, Palo Alto, San Mateo, Oakland, San Francisco and the rest of the Bay Area, plus moves within California and <a href="#long-distance">long-distance moves to more than 40 states</a>.</p></details>
    </div>
+  </div>
+ </section>
+ <div data-band></div>
+</article>
+
+<!-- ===================== EN · SERVICES ===================== -->
+<article class="view" data-route="services" data-lang="en" data-title="Moving services: long-distance, local, piano &amp; more — Seven Stars Movers" hidden>
+ <section class="hero">
+  <div class="wrap split">
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-truck"/></svg>Our services · Bay Area &amp; 40+ states</span>
+    <h1>From one piano to a whole office, moved with care</h1>
+    <p class="lead">Local moves around the Bay Area, long-distance moves to more than 40 states, small business relocations, pianos, large and valuable pieces, and the junk left over at the end. Whatever you are moving, we hold to one promise: serve every customer wholeheartedly.</p>
+    <div class="btns"><a class="btn" href="#quote">Get my free quote</a><a class="btn line" href="tel:+15106066789"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (510) 606-6789</a></div>
+   </div>
+   <div class="duo"><div class="photo"><img src="assets/img/job-liftgate-boxes.jpg" alt="A mover bringing a stack of boxes off the truck lift" loading="lazy"></div><div class="photo"><img src="assets/img/job-ramp-wheel.jpg" alt="A mover wheeling wrapped furniture up the truck ramp" loading="lazy"></div></div>
+  </div>
+ </section>
+ <section class="band tight sun">
+  <div class="wrap"><ul class="chips jump"><li><a href="#long-distance">Long-distance</a></li><li><a href="#local-moving">Local moving</a></li><li><a href="#small-business">Small business</a></li><li><a href="#piano-moving">Piano moving</a></li><li><a href="#large-items">Large &amp; valuable items</a></li><li><a href="#junk-removal">Junk removal</a></li></ul></div>
+ </section>
+ <section class="band sec" id="long-distance">
+  <div class="wrap split">
+   <div class="duo"><div class="photo"><img src="assets/img/job-truck-packed.jpg" alt="A truck packed floor to ceiling for a long-distance move" loading="lazy"></div><div class="photo"><img src="assets/img/job-truck-strapped.jpg" alt="Wrapped furniture strapped to the wall of the truck" loading="lazy"></div></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-map"/></svg>Long-distance moving</span>
+    <h2>Long-distance moves to more than 40 states</h2>
+    <p class="lead">We pair our Bay Area know-how with a moving network that reaches more than 40 states, so your move runs smoothly from pickup to delivery. Each plan is built around you: safe, efficient and personal, so your things arrive safely and the move feels less like a chore and more like a trip you can relax on.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Safe, efficient and planned around you</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Furniture wrapped and strapped for the long haul</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Interstate moving license: <span class="tbd">USDOT number to confirm</span></span></li></ul>
+    <a class="more" href="#quote">Get a long-distance quote →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sun sec">
+  <div class="wrap split flip">
+   <div class="duo"><div class="photo"><img src="assets/img/job-floor-runner.jpg" alt="Movers carrying a mattress over a red floor runner" loading="lazy"></div><div class="photo"><img src="assets/img/job-stairs-runner.jpg" alt="Stairs covered with a protective runner before the move" loading="lazy"></div></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-home"/></svg>Local moving</span>
+    <h2>Bay Area moves, whatever the reason</h2>
+    <p class="lead">A new job, a child starting school, a home you just bought: whatever is behind your move, you want a mover that is professional, safe, efficient and well reviewed. Apartment to house, house to house, or everything into storage, we move you quickly and carefully.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Apartments, condos and houses</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Moves into and out of storage</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Floors and stairs covered before we carry</span></li></ul>
+    <a class="more" href="#local-moving">Local moving and rates →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sec" id="small-business">
+  <div class="wrap split">
+   <div class="photo"><img src="assets/img/job-office-desk.jpg" alt="An office desk wrapped in stretch wrap for the move" loading="lazy" style="aspect-ratio:4/3"></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-building"/></svg>Small business moves</span>
+    <h2>Offices, shops, schools and restaurants</h2>
+    <p class="lead">When your office, store, school or restaurant needs to move, we get it done quickly and efficiently. Desks, shelving and equipment are wrapped before they leave, and furniture is taken apart and rebuilt at the new location.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Offices</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Shops and stores</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Schools</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Restaurants</span></li></ul>
+    <a class="more" href="#quote">Plan a business move →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sun sec">
+  <div class="wrap split flip">
+   <div class="photo"><img src="assets/img/job-pianos-truck.jpg" alt="Two pianos padded and strapped inside a Seven Stars truck" loading="lazy" style="aspect-ratio:4/3"></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-star"/></svg>Piano moving</span>
+    <h2>Every piano gets its own plan</h2>
+    <p class="lead">A piano is poetry in motion, and every one deserves made-to-measure care. Pianos come in many kinds and cost a great deal; families often buy one for work or for a child's lessons. Moving one takes trained hands and a responsible crew, a climate-controlled truck, doorways laser-measured in advance, and, when needed, coordination with the piano tuner at your new home.</p><p class="hl"><svg aria-hidden="true"><use href="#i-star"/></svg><span>Because of our skill and reputation, when Lang Lang performed in the Bay Area, the piano lovers who had him sign their pianos chose Seven Stars to move them.</span></p>
+    <a class="more" href="#piano-moving">How we move a grand piano →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sec" id="large-items">
+  <div class="wrap split">
+   <div class="duo"><div class="photo"><img src="assets/img/job-glass-cabinet.jpg" alt="A glass-front cabinet fully wrapped in stretch wrap" loading="lazy"></div><div class="photo"><img src="assets/img/job-headboard-carry.jpg" alt="Two movers carrying a wrapped headboard and mattress" loading="lazy"></div></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-box"/></svg>Large &amp; valuable items</span>
+    <h2>Big and valuable pieces, wrapped with care</h2>
+    <p class="lead">Custom beds, fine solid-wood furniture, home appliances: we have moved them all. Our crew wraps and carries each piece with care and attention, so nothing gets bumped, scratched or lost along the way.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Custom and oversized beds</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Fine solid-wood furniture</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Home appliances</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Glass-front cabinets</span></li></ul>
+    <a class="more" href="#quote">Get a quote for big items →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sun sec" id="junk-removal">
+  <div class="wrap split flip">
+   <div class="photo"><img src="assets/img/job-cleared-room.jpg" alt="An emptied room with an old shelving unit taken apart" loading="lazy" style="aspect-ratio:4/3"></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-bin"/></svg>Junk removal &amp; disposal</span>
+    <h2>We take care of what you leave behind</h2>
+    <p class="lead">Almost every move ends with things you no longer need. We offer flexible disposal for homes and businesses: recycling, help with donations, and junk hauling. Tell us before your move and we will come prepared to clear it away once the move is done.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Recycling</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Help with donations</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Junk hauling, dump fee at actual cost with the receipt</span></li></ul>
+    <a class="more" href="#rates">See rates →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band">
+  <div class="wrap">
+   <div class="head"><h2>Real jobs, photographed by our crew</h2><p>Every photo on this page comes from a Seven Stars move.</p></div>
+   <div class="gal"><figure><img src="assets/img/job-boxes-ramp.jpg" alt="Boxes stacked on the truck ramp" loading="lazy"><figcaption>Boxes staged for loading</figcaption></figure><figure><img src="assets/img/job-tv-wrapped.jpg" alt="A TV padded and loaded beside a mattress" loading="lazy"><figcaption>TV padded for the ride</figcaption></figure><figure><img src="assets/img/job-crib-wrapped.jpg" alt="A wooden crib wrapped whole" loading="lazy"><figcaption>A crib wrapped whole</figcaption></figure><figure><img src="assets/img/job-sofa-wrapped.jpg" alt="Sofa sections wrapped and stacked" loading="lazy"><figcaption>Sofa wrapped and stacked</figcaption></figure><figure><img src="assets/img/job-bed-apart.jpg" alt="A bed frame taken apart, rails and hardware laid out" loading="lazy"><figcaption>Bed frame taken apart</figcaption></figure><figure><img src="assets/img/job-bench-wrapped.jpg" alt="A bench wrapped against scratches" loading="lazy"><figcaption>Bench wrapped against scratches</figcaption></figure><figure><img src="assets/img/job-wardrobe-guarded.jpg" alt="A tall wardrobe wrapped with wooden corner guards" loading="lazy"><figcaption>Corner guards on a wardrobe</figcaption></figure><figure><img src="assets/img/job-living-room.jpg" alt="A wrapped mattress on a hand truck next to a wrapped dresser" loading="lazy"><figcaption>Wrapped and ready to roll</figcaption></figure></div>
   </div>
  </section>
  <div data-band></div>
@@ -323,7 +442,7 @@
   <div class="wrap">
    <div class="head"><h2>Movers across the Bay Area</h2><p>Based in Fremont, we move homes across the Bay Area, including:</p></div>
    <ul class="chips"><li>Fremont</li><li>Newark</li><li>Union City</li><li>Hayward</li><li>Milpitas</li><li>San Jose</li><li>Santa Clara</li><li>Sunnyvale</li><li>Cupertino</li><li>Palo Alto</li><li>San Mateo</li><li>Oakland</li><li>San Francisco</li></ul>
-   <p class="note" style="font-size:16px">Moving out of state? Call us first: we'll tell you what we can arrange.</p>
+   <p class="note" style="font-size:16px">Moving out of state? We move households to more than 40 states. <a href="#long-distance">Long-distance moving →</a></p>
   </div>
  </section>
  <div data-band></div>
@@ -619,12 +738,14 @@
  </section>
  <section class="band sun">
   <div class="wrap">
-   <div class="head"><h2>我們的服務</h2></div>
-   <div class="grid g4">
-    <a class="svc" href="#zh-local-moving"><img src="assets/img/truck-loaded.jpg" alt="整齊裝好的搬家卡車" loading="lazy"><div><h3>本地與加州長途</h3><p>公寓、獨立屋、倉庫和 U-Box 卸貨；灣區往返洛杉磯、聖地牙哥、沙加緬度。</p><span>了解本地搬家 →</span></div></a>
-    <a class="svc" href="#zh-piano-moving"><img src="assets/img/piano-arrive.jpg" alt="包好的三角鋼琴抵達新家" loading="lazy"><div><h3>鋼琴搬運</h3><p>立式到三角鋼琴：先量門框、拆琴腿、上鋼琴板綁好，到新家原位組裝。</p><span>了解鋼琴搬運 →</span></div></a>
-    <a class="svc" href="#zh-last-minute-movers"><img src="assets/img/stairs-carry.jpg" alt="師傅從戶外樓梯搬運家具" loading="lazy"><div><h3>臨時搬家</h3><p>租約到期、原搬家公司取消、倉庫明天要退：打電話來，當場幫您排。</p><span>了解臨時搬家 →</span></div></a>
-    <a class="svc" href="#zh-rates"><img src="assets/img/job-4.jpg" alt="師傅把家具推上卡車尾板" loading="lazy"><div><h3>垃圾清運與其他</h3><p>舊家具、紙箱一併清走，垃圾場費用按實際收、附收據。也可代為打包。</p><span>查看收費 →</span></div></a>
+   <div class="head"><h2>我們的服務</h2><p>六大服務，同一組細心的團隊。<a class="more" href="#zh-services">看全部服務 →</a></p></div>
+   <div class="grid g3">
+    <a class="svc" href="#zh-long-distance"><img src="assets/img/job-truck-packed.jpg" alt="長途搬運的卡車從地板裝到車頂" loading="lazy"><div><h3>長途搬運</h3><p>服務全美 40 多州，依您的需求規劃，安全送達。</p><span>了解長途搬運 →</span></div></a>
+    <a class="svc" href="#zh-local-moving"><img src="assets/img/job-ramp-wheel.jpg" alt="師傅把包好的家具推上卡車斜板" loading="lazy"><div><h3>本地與加州長途</h3><p>公寓、獨立屋、倉庫和 U-Box 卸貨；灣區往返洛杉磯、聖地牙哥、沙加緬度。</p><span>了解本地搬家 →</span></div></a>
+    <a class="svc" href="#zh-small-business"><img src="assets/img/job-office-desk.jpg" alt="包好的辦公桌" loading="lazy"><div><h3>小商家搬遷</h3><p>辦公室、商店、學校、餐館，快速、高效完成搬遷。</p><span>了解商家搬遷 →</span></div></a>
+    <a class="svc" href="#zh-piano-moving"><img src="assets/img/job-pianos-truck.jpg" alt="兩架鋼琴包好綁緊在卡車內" loading="lazy"><div><h3>鋼琴搬運</h3><p>立式到三角鋼琴：先量門框、恆溫卡車運送，到新家原位組裝。</p><span>了解鋼琴搬運 →</span></div></a>
+    <a class="svc" href="#zh-large-items"><img src="assets/img/job-glass-cabinet.jpg" alt="整個包好的玻璃櫥櫃" loading="lazy"><div><h3>大型與貴重物品</h3><p>訂製大床、實木家具、家電，細心包好，避免碰撞磨損。</p><span>了解大件搬運 →</span></div></a>
+    <a class="svc" href="#zh-junk-removal"><img src="assets/img/job-cleared-room.jpg" alt="清空的房間裡，舊層架已經拆開" loading="lazy"><div><h3>廢舊物品處置</h3><p>搬家後的回收、協助捐贈和垃圾清運；垃圾場費用按實際收、附收據。</p><span>了解廢舊物品處置 →</span></div></a>
    </div>
   </div>
  </section>
@@ -647,8 +768,99 @@
     <details><summary>會不會有額外費用？</summary><p>不會。只收每小時費用，標準方案另加一次油費。搬家前會給您書面估價。</p></details>
     <details><summary>有執照和保險嗎？</summary><p>有。七星持有加州 BHGS 家庭用品搬運執照 #200885，並含基本搬家保險。貴重物品可另外詢問加保。</p></details>
     <details><summary>可以這週就搬嗎？</summary><p>很多時候可以。請打中文專線 (510) 255-6789，我們在電話中直接幫您查時段。</p></details>
-    <details><summary>服務哪些地區？</summary><p>Fremont、Newark、Union City、Hayward、Milpitas、聖荷西、Santa Clara、Sunnyvale、Cupertino、Palo Alto、San Mateo、奧克蘭、舊金山等整個灣區，以及加州境內長途。</p></details>
+    <details><summary>服務哪些地區？</summary><p>Fremont、Newark、Union City、Hayward、Milpitas、聖荷西、Santa Clara、Sunnyvale、Cupertino、Palo Alto、San Mateo、奧克蘭、舊金山等整個灣區，以及加州境內長途和<a href="#zh-long-distance">全美 40 多州長途搬運</a>。</p></details>
    </div>
+  </div>
+ </section>
+ <div data-band></div>
+</article>
+
+<!-- ===================== 中文 · 服務項目 ===================== -->
+<article class="view" data-route="zh-services" data-lang="zh" data-title="服務項目｜長途搬運、本地搬家、鋼琴搬運｜七星搬運" hidden>
+ <section class="hero">
+  <div class="wrap split">
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-truck"/></svg>服務項目・灣區與全美 40 多州</span>
+    <h1><span class="nw">從一架鋼琴到整間辦公室，</span><span class="nw">都用心搬好</span></h1>
+    <p class="lead">灣區本地搬家、全美 40 多州長途搬運、小商家搬遷、鋼琴搬運、大型與貴重物品，以及搬家後的廢舊物品處置。不論搬什麼，我們都秉持「盡心盡力為客人服務」的宗旨。</p>
+    <div class="btns"><a class="btn" href="#zh-quote">取得免費報價</a><a class="btn line" href="tel:+15102556789"><svg aria-hidden="true"><use href="#i-phone"/></svg>中文專線 (510) 255-6789</a></div>
+   </div>
+   <div class="duo"><div class="photo"><img src="assets/img/job-liftgate-boxes.jpg" alt="師傅用手推車把整疊紙箱從卡車尾板推下" loading="lazy"></div><div class="photo"><img src="assets/img/job-ramp-wheel.jpg" alt="師傅把包好的家具推上卡車斜板" loading="lazy"></div></div>
+  </div>
+ </section>
+ <section class="band tight sun">
+  <div class="wrap"><ul class="chips jump"><li><a href="#zh-long-distance">長途搬運</a></li><li><a href="#zh-local-moving">本地搬家</a></li><li><a href="#zh-small-business">小商家搬遷</a></li><li><a href="#zh-piano-moving">鋼琴搬運</a></li><li><a href="#zh-large-items">大型與貴重物品</a></li><li><a href="#zh-junk-removal">廢舊物品處置</a></li></ul></div>
+ </section>
+ <section class="band sec" id="zh-long-distance">
+  <div class="wrap split">
+   <div class="duo"><div class="photo"><img src="assets/img/job-truck-packed.jpg" alt="長途搬運的卡車從地板裝到車頂" loading="lazy"></div><div class="photo"><img src="assets/img/job-truck-strapped.jpg" alt="包好的家具用綁帶固定在車廂壁" loading="lazy"></div></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-map"/></svg>長途搬運</span>
+    <h2>全美 40 多州的長途搬運</h2>
+    <p class="lead">我們的長途搬運服務覆蓋全美 40 多州，提供無縫銜接的搬運。我們秉持「盡心盡力為客人服務」的宗旨，將本地專業經驗與多州網絡結合，為您提供安全、高效又個人化的服務，讓物品安全送達，也讓整個搬運過程成為一趟放心、輕鬆、愉悅的旅程。</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>安全、高效，依您的需求規劃</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>家具包好、綁緊，長途運送更安心</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>跨州搬運執照：<span class="tbd">USDOT 編號待確認</span></span></li></ul>
+    <a class="more" href="#zh-quote">取得長途搬運報價 →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sun sec">
+  <div class="wrap split flip">
+   <div class="duo"><div class="photo"><img src="assets/img/job-floor-runner.jpg" alt="師傅踩在紅色地板保護墊上搬床墊" loading="lazy"></div><div class="photo"><img src="assets/img/job-stairs-runner.jpg" alt="搬家前先在樓梯鋪上保護墊" loading="lazy"></div></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-home"/></svg>本地搬家</span>
+    <h2>不論為什麼搬家，我們都幫得上</h2>
+    <p class="lead">工作變動、子女就學、購置新居或其他原因需要搬遷時，您需要一家專業、安全、高效、口碑良好的搬家公司。無論是公寓與獨立屋之間、獨立屋之間，或是把物品搬進倉庫，我們都能為您快速、高效地完成。</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>公寓、Condo、獨立屋</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>搬進或搬出倉庫</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>先鋪好地板與樓梯保護再搬</span></li></ul>
+    <a class="more" href="#zh-local-moving">本地搬家與收費 →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sec" id="zh-small-business">
+  <div class="wrap split">
+   <div class="photo"><img src="assets/img/job-office-desk.jpg" alt="用伸縮膜包好的辦公桌" loading="lazy" style="aspect-ratio:4/3"></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-building"/></svg>小商家搬遷</span>
+    <h2>辦公室、商店、學校、餐館都能搬</h2>
+    <p class="lead">如果您的辦公室、商店、學校或餐館需要搬遷，我們都能快速、高效地幫您完成。辦公桌、層架和設備出門前先包好，家具也由我們拆開，到新地點再組裝。</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>辦公室</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>商店</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>學校</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>餐館</span></li></ul>
+    <a class="more" href="#zh-quote">規劃商家搬遷 →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sun sec">
+  <div class="wrap split flip">
+   <div class="photo"><img src="assets/img/job-pianos-truck.jpg" alt="兩架鋼琴包好毯子、綁緊在七星卡車內" loading="lazy" style="aspect-ratio:4/3"></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-star"/></svg>鋼琴搬運</span>
+    <h2>每一架鋼琴，都有專屬的搬運方案</h2>
+    <p class="lead">鋼琴是會動的詩篇，每一架都享有專屬訂製的待遇。鋼琴品種繁多、價值不菲，不少家庭因為工作或孩子學琴而購買。打包和搬運鋼琴需要專業技術和認真負責的態度，還需要恆溫卡車運輸、用雷射預先測量門框尺寸，必要時也會與目的地的鋼琴調音師協調，確保安全送達。</p><p class="hl"><svg aria-hidden="true"><use href="#i-star"/></svg><span>由於我們的鋼琴搬運技術過硬、口碑良好，鋼琴家朗朗來灣區演出時，請朗朗簽名的鋼琴愛好者，都指定由我們公司搬運。</span></p>
+    <a class="more" href="#zh-piano-moving">看三角鋼琴怎麼搬 →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sec" id="zh-large-items">
+  <div class="wrap split">
+   <div class="duo"><div class="photo"><img src="assets/img/job-glass-cabinet.jpg" alt="整個用伸縮膜包好的玻璃櫥櫃" loading="lazy"></div><div class="photo"><img src="assets/img/job-headboard-carry.jpg" alt="兩位師傅抬著包好的床頭板和床墊" loading="lazy"></div></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-box"/></svg>大型與貴重物品</span>
+    <h2>大件、貴重物品，細心包好再搬</h2>
+    <p class="lead">我們有大件和貴重物品的搬運經驗，例如客人訂製的大床、優質木料製作的家具、家用電器等。專業員工會為每件物品認真、細緻地打包和搬運，避免碰撞、磨損或遺失。</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>訂製與加大尺寸的床</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>優質實木家具</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>家用電器</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>玻璃櫥櫃</span></li></ul>
+    <a class="more" href="#zh-quote">取得大件物品報價 →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band sun sec" id="zh-junk-removal">
+  <div class="wrap split flip">
+   <div class="photo"><img src="assets/img/job-cleared-room.jpg" alt="清空的房間裡，舊層架已經拆開" loading="lazy" style="aspect-ratio:4/3"></div>
+   <div>
+    <span class="kick"><svg aria-hidden="true"><use href="#i-bin"/></svg>廢舊物品處置</span>
+    <h2>搬家後留下的東西，我們幫您處理</h2>
+    <p class="lead">每次搬家結束，幾乎都會留下一些需要處置的舊物。我們為家庭及商家提供靈活多樣的處置方案，包括物品回收、協助捐贈和專業垃圾清運。只要在搬家前告訴我們，我們就會做好準備，搬完後一併處理好，讓您放心。</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>物品回收</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>協助捐贈</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>垃圾清運，垃圾場費用按實際收、附收據</span></li></ul>
+    <a class="more" href="#zh-rates">查看收費 →</a>
+   </div>
+  </div>
+ </section>
+ <section class="band">
+  <div class="wrap">
+   <div class="head"><h2>真實案例，由我們的師傅拍攝</h2><p>這一頁的照片都來自七星搬運的實際搬家工作。</p></div>
+   <div class="gal"><figure><img src="assets/img/job-boxes-ramp.jpg" alt="紙箱整齊堆在卡車斜板上" loading="lazy"><figcaption>紙箱就位，準備裝車</figcaption></figure><figure><img src="assets/img/job-tv-wrapped.jpg" alt="電視包好毯子，放在床墊旁裝車" loading="lazy"><figcaption>電視包好再上車</figcaption></figure><figure><img src="assets/img/job-crib-wrapped.jpg" alt="整張木製嬰兒床包好" loading="lazy"><figcaption>嬰兒床整張包好</figcaption></figure><figure><img src="assets/img/job-sofa-wrapped.jpg" alt="沙發分段包好後疊放" loading="lazy"><figcaption>沙發包好疊放</figcaption></figure><figure><img src="assets/img/job-bed-apart.jpg" alt="拆開的床架，床邊板和五金擺好" loading="lazy"><figcaption>床架拆開搬運</figcaption></figure><figure><img src="assets/img/job-bench-wrapped.jpg" alt="長凳包好防刮" loading="lazy"><figcaption>長凳包好防刮</figcaption></figure><figure><img src="assets/img/job-wardrobe-guarded.jpg" alt="高衣櫃包好並加上木製護角" loading="lazy"><figcaption>衣櫃加裝護角</figcaption></figure><figure><img src="assets/img/job-living-room.jpg" alt="包好的床墊放在手推車上，旁邊是包好的五斗櫃" loading="lazy"><figcaption>包好就能推走</figcaption></figure></div>
   </div>
  </section>
  <div data-band></div>
@@ -777,7 +989,7 @@
   <div class="wrap">
    <div class="head"><h2>服務整個灣區</h2><p>七星以 Fremont 為基地，服務的城市包括：</p></div>
    <ul class="chips"><li>Fremont</li><li>Newark</li><li>Union City</li><li>Hayward</li><li>Milpitas</li><li>聖荷西 San Jose</li><li>Santa Clara</li><li>Sunnyvale</li><li>Cupertino</li><li>Palo Alto</li><li>San Mateo</li><li>奧克蘭 Oakland</li><li>舊金山 San Francisco</li></ul>
-   <p class="note" style="font-size:16px">要搬出加州？請先來電，我們會說明能安排的方式。</p>
+   <p class="note" style="font-size:16px">要搬出加州？我們的長途搬運服務覆蓋全美 40 多州。<a href="#zh-long-distance">了解長途搬運 →</a></p>
   </div>
  </section>
  <div data-band></div>
@@ -1063,13 +1275,13 @@
   </div>
   <div>
    <h4 class="en">Services</h4><h4 class="zh">服務</h4>
-   <ul class="en"><li><a href="#rates">Rates</a></li><li><a href="#local-moving">Local &amp; California moves</a></li><li><a href="#piano-moving">Piano moving</a></li><li><a href="#last-minute-movers">Last-minute movers</a></li><li><a href="#about">About us</a></li><li><a href="#quote">Free quote</a></li></ul>
-   <ul class="zh"><li><a href="#zh-rates">收費方案</a></li><li><a href="#zh-local-moving">本地與加州搬家</a></li><li><a href="#zh-piano-moving">鋼琴搬運</a></li><li><a href="#zh-last-minute-movers">臨時搬家</a></li><li><a href="#zh-about">關於我們</a></li><li><a href="#zh-quote">免費報價</a></li></ul>
+   <ul class="en"><li><a href="#services">All services</a></li><li><a href="#rates">Rates</a></li><li><a href="#local-moving">Local &amp; California moves</a></li><li><a href="#piano-moving">Piano moving</a></li><li><a href="#last-minute-movers">Last-minute movers</a></li><li><a href="#about">About us</a></li><li><a href="#quote">Free quote</a></li></ul>
+   <ul class="zh"><li><a href="#zh-services">全部服務</a></li><li><a href="#zh-rates">收費方案</a></li><li><a href="#zh-local-moving">本地與加州搬家</a></li><li><a href="#zh-piano-moving">鋼琴搬運</a></li><li><a href="#zh-last-minute-movers">臨時搬家</a></li><li><a href="#zh-about">關於我們</a></li><li><a href="#zh-quote">免費報價</a></li></ul>
   </div>
   <div>
    <h4 class="en">Service area</h4><h4 class="zh">服務地區</h4>
-   <p class="en">Fremont, Newark, Union City, Hayward, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino, Palo Alto, San Mateo, Oakland, San Francisco, and moves within California.</p>
-   <p class="zh">Fremont、Newark、Union City、Hayward、Milpitas、聖荷西、Santa Clara、Sunnyvale、Cupertino、Palo Alto、San Mateo、奧克蘭、舊金山，以及加州境內長途。</p>
+   <p class="en">Fremont, Newark, Union City, Hayward, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino, Palo Alto, San Mateo, Oakland, San Francisco, moves within California, and long-distance moves to 40+ states.</p>
+   <p class="zh">Fremont、Newark、Union City、Hayward、Milpitas、聖荷西、Santa Clara、Sunnyvale、Cupertino、Palo Alto、San Mateo、奧克蘭、舊金山、加州境內長途，以及全美 40 多州長途搬運。</p>
   </div>
   <div>
    <h4 class="en">Reviews</h4><h4 class="zh">客戶評價</h4>

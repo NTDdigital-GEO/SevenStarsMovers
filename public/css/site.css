@@ -40,7 +40,7 @@ html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.split.rev>:first-child{order:2}
+.split.flip>:first-child{order:2}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--red);color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(227,30,38,.25)}
@@ -65,10 +65,19 @@ header.site .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
 .brand svg{width:52px;height:52px;flex:none}
 .brand b{display:block;font-size:19px;font-weight:800;line-height:1.1}
 .brand small{display:block;font-size:13px;color:var(--mut);font-weight:600}
-nav.main{display:flex;gap:2px;margin-inline:auto}
-nav.main a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;white-space:nowrap}
-nav.main a:hover{background:var(--sun-xl)}
-nav.main a[aria-current=page]{color:var(--red-d);background:var(--red-l)}
+nav.main{display:flex;align-items:center;gap:2px;margin-inline:auto}
+nav.main a,.ddb{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;white-space:nowrap}
+nav.main a:hover,.ddb:hover{background:var(--sun-xl)}
+nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--red-l)}
+/* Services dropdown */
+.dd{position:relative;flex:none}
+.ddb{font-family:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;line-height:inherit}
+.ddb svg{width:16px;height:16px;flex:none;transition:transform .15s}
+.dd.open .ddb svg{transform:rotate(180deg)}
+.ddm{display:none;position:absolute;top:calc(100% + 8px);left:-8px;min-width:250px;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 44px rgba(28,27,31,.16)}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd.open .ddm{display:flex}
+@media (hover:hover){header.site:not(.compact) .dd:hover .ddm{display:flex}}
 .hact{display:flex;align-items:center;gap:10px;flex:none}
 .lang{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:1.5px solid #D9D3C4;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
 .lang:hover{border-color:var(--ink)}
@@ -211,6 +220,22 @@ form.q .btn{width:100%;margin-top:4px}
 .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sun),#FFB800)}
 .tbd{background:var(--sun);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 7px;font-size:.92em;white-space:normal}
 
+/* services page */
+.nw{display:inline-block}
+.sec h2{margin:14px 0 16px}
+.sec .more{margin-top:22px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.duo img{aspect-ratio:3/4}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-weight:600}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{width:20px;height:20px;color:var(--red);flex:none;margin-top:4px}
+.hl{display:flex;gap:12px;align-items:flex-start;margin-top:18px;background:#fff;border-radius:16px;padding:16px 18px;font-weight:600;box-shadow:var(--sh)}
+.hl svg{width:22px;height:22px;color:#F5B400;flex:none;margin-top:2px}
+.chips.jump li{padding:0}
+.chips.jump a{display:block;padding:10px 16px;color:var(--ink);text-decoration:none;border-radius:999px}
+.chips.jump a:hover{background:var(--sun-l)}
+.head .more{margin-left:4px}
+
 /* misc */
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
 .chips li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600}
@@ -251,21 +276,25 @@ footer a:hover{color:var(--red-d)}
 .legal{border-top:1px solid var(--line);grid-column:1/-1;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:14px;color:var(--mut)}
 .mbar{display:none}
 
-@media (max-width:1360px){.hphone{display:none}}
-@media (max-width:1100px){
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:10px max(20px,4vw) 18px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(0,0,0,.08)}
-  nav.main.open{display:flex}
-  nav.main a{font-size:17px;padding:14px 12px}
-  .menu{display:inline-flex}
-  .hact{margin-left:auto}
-}
+/* Header space: js/site.js measures the header and adds .nophone, then .compact,
+   when the menu would run into the logo or the buttons, so no language or font can overlap. */
+header.site.nophone .hphone,header.site.compact .hphone{display:none}
+header.site.compact nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:10px max(20px,4vw) 18px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(0,0,0,.08);max-height:calc(100dvh - 110px);overflow-y:auto}
+header.site.compact nav.main.open{display:flex}
+header.site.compact nav.main a,header.site.compact .ddb{font-size:17px;padding:14px 12px}
+header.site.compact .ddb{width:100%;justify-content:space-between}
+header.site.compact .ddm{position:static;min-width:0;border:0;box-shadow:none;padding:0 0 6px 14px}
+header.site.compact .ddm::before{display:none}
+header.site.compact .menu{display:inline-flex}
+header.site.compact .hact{margin-left:auto}
+header.site.tight .brand small{display:none}
 @media (max-width:1000px){
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .g3{grid-template-columns:minmax(0,1fr)}
   .split,.hero .split{grid-template-columns:minmax(0,1fr)}
-  .split.rev>:first-child{order:0}
+  .split.flip>:first-child{order:0}
   .plans{grid-template-columns:minmax(0,1fr)}
   .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -6,12 +6,17 @@ A bright, bilingual (English / 繁體中文) redesign of sevenstarsmovers.com, b
 | English | 中文 |
 | --- | --- |
 | `#home` | `#zh` |
+| `#services` | `#zh-services` |
 | `#rates` | `#zh-rates` |
 | `#local-moving` | `#zh-local-moving` |
 | `#piano-moving` | `#zh-piano-moving` |
 | `#last-minute-movers` | `#zh-last-minute-movers` |
 | `#about` | `#zh-about` |
 | `#quote` | `#zh-quote` |
+
+A hash can also name a section inside a page, which opens that page and scrolls to it:
+`#long-distance`, `#small-business`, `#large-items`, `#junk-removal` on the services page
+(`#zh-…` for Chinese). The six services follow the client's content brief (Lucy, website-content-byLucy.md).
 
 ## Files
 
@@ -21,7 +26,10 @@ Everything in `public/` is the website, and only `public/` is deployed.
   red Seven Stars mark from the old site, inlined as an SVG symbol (`public/assets/logo.svg` is the source).
 - `public/css/site.css` — styles. Brand red `#E31E26` (from the logo), sunny yellow `#FFD23F`.
 - `public/js/site.js` — view switching, language switch, hero video controls, demo form handling.
-- `public/assets/img/` — real job and team photos.
+- `public/assets/img/` — real job and team photos. `job-*.jpg` with descriptive names are the client's own
+  photos from their Google Drive folder, resized to 1280px with location and camera data removed.
+- The header measures itself (`fit()` in `site.js`): if the menu would touch the logo or buttons, it hides
+  the phone number, then switches to the menu button, so no language or font can make them overlap.
 - `public/_headers` — response headers for the live site (currently `noindex`, see below).
 - Videos stream from the client's Wix media CDN (`video.wixstatic.com`).
 - `cloudflare.config.ts`, `package.json` — Cloudflare deploy setup.
