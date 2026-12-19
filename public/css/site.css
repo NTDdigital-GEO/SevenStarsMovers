@@ -1,7 +1,7 @@
-/* Seven Stars Movers — bright redesign. Brand red from the original logo, sunny yellow from the original site. */
+/* Seven Stars Movers — bright redesign. A soft deep red (the logo keeps its own brighter red), sunny yellow from the original site. */
 :root{
   color-scheme:light;
-  --red:#E31E26;--red-d:#B8121A;--red-l:#FFE9EA;
+  --red:#A3282D;--red-d:#7E1D21;--red-l:#F6E9E8;
   --sun:#FFD23F;--sun-l:#FFF3C4;--sun-xl:#FFFAE8;
   --ink:#1C1B1F;--mut:#55535C;--line:#EFE8D8;
   --bg:#fff;--sky:#EAF6FF;
@@ -44,7 +44,7 @@ html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 .split.flip>:first-child{order:2}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--red);color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(227,30,38,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--red);color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(163,40,45,.25)}
 .btn:hover{background:var(--red-d);border-color:var(--red-d);color:#fff;transform:translateY(-1px)}
 .btn.line{background:#fff;color:var(--ink);border-color:#D9D3C4;box-shadow:none}
 .btn.line:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
@@ -203,7 +203,7 @@ nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--r
 .contact a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
 .contact a svg{width:22px;height:22px;flex:none}
 .contact small{font-weight:600;opacity:.85;font-size:14px}
-form.q{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 50px rgba(80,0,0,.25);display:grid;gap:14px}
+form.q{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 50px rgba(60,10,12,.22);display:grid;gap:14px}
 form.q h3{font-size:22px}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:grid;gap:6px;font-weight:700;font-size:14px}
