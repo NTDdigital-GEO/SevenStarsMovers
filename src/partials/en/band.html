@@ -1,0 +1,28 @@
+ <section class="qband band" aria-label="Free quote">
+  <div class="wrap split">
+   <div>
+    <h2>Moving soon? Get a free quote today</h2>
+    <p class="lead">Tell us the date and where you are moving from and to. We reply with the right crew size, truck and a written estimate.</p>
+    <div class="contact">
+     <a href="tel:+15106066789"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (510) 606-6789</a>
+     <a href="tel:+15102556789"><svg aria-hidden="true"><use href="#i-phone"/></svg>中文專線 (510) 255-6789</a>
+     <a href="mailto:info@sevenstarsmovers.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@sevenstarsmovers.com</a>
+    </div>
+    <ul>
+     <li><svg aria-hidden="true"><use href="#i-check"/></svg>From $100/hr: 2 movers + a 26-ft truck</li>
+     <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free packing materials and furniture assembly</li>
+     <li><svg aria-hidden="true"><use href="#i-check"/></svg>CA BHGS household goods permit #200885</li>
+    </ul>
+   </div>
+   <form class="q" id="qf-en" action="/api/quote" method="post" data-lang="en">
+    <h3>Free quote in 1 minute</h3>
+    <div class="fr"><label for="q-name">Name<input id="q-name" name="name" autocomplete="name" required></label><label for="q-phone">Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label></div>
+    <label for="q-date">Move date<input id="q-date" name="date" type="date"></label>
+    <div class="fr"><label for="q-from">Moving from (city or ZIP)<input id="q-from" name="from"></label><label for="q-to">Moving to (city or ZIP)<input id="q-to" name="to"></label></div>
+    <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit">Get my free quote</button>
+    <p class="ok" role="status" hidden></p>
+    <p class="fine">We only use this to contact you about your quote. See our Privacy Policy.</p>
+   </form>
+  </div>
+ </section>

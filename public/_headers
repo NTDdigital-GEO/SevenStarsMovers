@@ -1,4 +1,10 @@
-# Keeps this preview out of search results until the client approves the copy.
-# Delete the two lines below when the site goes live.
+# Keep every address except the real domain out of search results (workers.dev test URL, previews).
+# Absolute-URL rules run after "/*", so they can remove the header again for the real domain.
 /*
   X-Robots-Tag: noindex
+
+https://www.sevenstarsmovers.com/*
+  ! X-Robots-Tag
+
+https://sevenstarsmovers.com/*
+  ! X-Robots-Tag

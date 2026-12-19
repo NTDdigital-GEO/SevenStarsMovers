@@ -1,21 +1,39 @@
-/* Seven Stars Movers — page switching, language, videos, quote form. */
+/* Seven Stars Movers — header menu, videos, quote form and tracking. Pages are separate HTML files. */
 {
-  const views = [...document.querySelectorAll('.view')];
-  const bands = document.getElementById('bands');
+  const zh = document.documentElement.lang !== 'en';
+
+  // Old single-page links such as /#rates or /#zh-rates go to the page's own address now.
+  if (location.pathname === '/' && location.hash.length > 1) {
+    const routes = ['services', 'rates', 'local-moving', 'piano-moving', 'last-minute-movers', 'about', 'quote'];
+    const sections = ['long-distance', 'small-business', 'large-items', 'junk-removal'];
+    const h = location.hash.slice(1);
+    const cn = h === 'zh' || h.startsWith('zh-');
+    const r = h === 'zh' || h === 'home' ? '' : cn ? h.slice(3) : h;
+    const base = cn ? '/zh/' : '/';
+    const to = r === '' ? base : routes.includes(r) ? base + r + '/' : sections.includes(r) ? base + 'services/#' + r : null;
+    if (to && to !== '/') { location.replace(to); }
+    else if (h === 'home') { history.replaceState(null, '', '/'); }
+  }
+
+  // ---- analytics: GA4 / Google Ads, only when the build adds a measurement ID ----
+  const track = (name, params = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    else (window.dataLayer = window.dataLayer || []).push({ event: name, ...params });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="tel:"]');
+    if (a) track('click_to_call', { phone_number: a.getAttribute('href').slice(4), link_text: a.textContent.trim(), page_location: location.href });
+  });
+
+  // ---- header: menu, Services dropdown, and fitting the menu between logo and buttons ----
+  const head = document.querySelector('header.site');
   const nav = document.getElementById('nav');
   const menu = document.getElementById('menu');
   const lang = document.getElementById('lang');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let paused = still;
-
-  const head = document.querySelector('header.site');
   const hwrap = head.querySelector('.wrap');
   const hbrand = hwrap.querySelector('.brand');
   const hact = hwrap.querySelector('.hact');
   const dds = [...nav.querySelectorAll('.dd')];
-
-  // English route <-> Chinese route (section ids such as long-distance <-> zh-long-distance follow the same rule)
-  const other = r => r === 'home' ? 'zh' : r === 'zh' ? 'home' : r.startsWith('zh-') ? r.slice(3) : 'zh-' + r;
 
   const closeDd = keep => dds.forEach(d => {
     if (d === keep) return;
@@ -30,6 +48,11 @@
 
   // Show the full menu only while it fits between the logo and the buttons; otherwise drop
   // the phone number, then fall back to the menu button. Measured, so it holds in any language or font.
+  // true when anything in the header runs past its right padding
+  const over = () => {
+    const end = hwrap.getBoundingClientRect().right - parseFloat(getComputedStyle(hwrap).paddingRight);
+    return hwrap.scrollWidth > hwrap.clientWidth + 1 || menu.getBoundingClientRect().right > end + 1 || hact.getBoundingClientRect().right > end + 1;
+  };
   const fits = () => {
     const items = [...nav.children].filter(e => e.offsetParent !== null);
     if (!items.length) return true;
@@ -37,50 +60,18 @@
     const right = items[items.length - 1].getBoundingClientRect().right;
     return left >= hbrand.getBoundingClientRect().right + 12
       && right <= hact.getBoundingClientRect().left - 12
-      && hwrap.scrollWidth <= hwrap.clientWidth + 1;
+      && !over();
   };
   const fit = () => {
-    head.classList.remove('nophone', 'compact', 'tight');
+    head.classList.remove('nophone', 'compact', 'tight', 'tiny');
     if (!fits()) head.classList.add('nophone');
     if (!fits()) { head.classList.add('compact'); closeDd(); }
     // narrow phones: drop the logo's second line if the buttons still don't fit
-    if (head.classList.contains('compact') && hwrap.scrollWidth > hwrap.clientWidth + 1) head.classList.add('tight');
+    if (head.classList.contains('compact') && over()) head.classList.add('tight');
+    // very small phones: the round logo alone
+    if (head.classList.contains('tight') && over()) head.classList.add('tiny');
   };
-
-  const show = first => {
-    const r = location.hash.slice(1) || 'home';
-    let v = views.find(x => x.dataset.route === r);
-    let target = null;
-    if (!v) { // a section inside a page, such as #long-distance on the services page
-      const el = document.getElementById(r);
-      const owner = el && el.closest('.view');
-      if (owner) { v = owner; target = el; }
-    }
-    v = v || views[0];
-    const zh = v.dataset.lang === 'zh';
-    const here = target ? r : v.dataset.route;
-    views.forEach(x => {
-      x.hidden = x !== v;
-      if (x !== v) x.querySelectorAll('video').forEach(m => m.pause());
-    });
-    document.documentElement.lang = zh ? 'zh-Hant' : 'en';
-    document.title = v.dataset.title.replace(/&amp;/g, '&');
-    (v.querySelector('[data-band]') || v).append(bands);
-    lang.href = '#' + other(here);
-    document.querySelectorAll('.brand').forEach(b => b.href = zh ? '#zh' : '#home');
-    nav.querySelectorAll('a').forEach(a => a.getAttribute('href') === '#' + here || a.getAttribute('href') === '#' + v.dataset.route ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    const topCurrent = [...nav.children].some(e => e.matches('a[aria-current]'));
-    dds.forEach(d => d.classList.toggle('cur', !topCurrent && !!d.querySelector('[aria-current]')));
-    closeMenu();
-    fit();
-    const hv = v.querySelector('.hv video');
-    if (hv && !paused) { hv.preload = 'auto'; hv.play().catch(() => {}); }
-    if (target) target.scrollIntoView();
-    else if (!first) window.scrollTo(0, 0);
-  };
-  addEventListener('hashchange', () => show(false));
-  show(true);
-
+  fit();
   let raf = 0;
   addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
   if (document.fonts) document.fonts.ready.then(fit);
@@ -89,8 +80,6 @@
     const open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', String(open));
   });
-
-  // Services dropdown: click or tap to open; on desktop it also opens on hover (CSS)
   dds.forEach(d => {
     const b = d.querySelector('.ddb');
     b.addEventListener('click', () => {
@@ -99,12 +88,7 @@
       closeDd(d);
     });
   });
-  nav.addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (!a) return;
-    if (a.getAttribute('href') === location.hash) show(false); // same link again: still close and jump
-    else closeMenu();
-  });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeDd(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -112,22 +96,36 @@
     if (open) { closeDd(); open.querySelector('.ddb').focus(); }
   });
 
-  // hero background video: pause and sound buttons
+  // The language switch keeps the section you are on, such as /services/#piano
+  const keepHash = () => { lang.href = lang.getAttribute('href').split('#')[0] + location.hash; };
+  keepHash();
+  addEventListener('hashchange', keepHash);
+
+  // ---- hero video: phones, data saver and reduced motion get the still image only ----
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const wide = matchMedia('(min-width: 901px)').matches;
   document.querySelectorAll('.hv').forEach(box => {
     const m = box.querySelector('video');
-    const zh = () => document.documentElement.lang !== 'en';
-    const set = (b, icon, en, cn) => { b.querySelector('use').setAttribute('href', icon); b.setAttribute('aria-label', zh() ? cn : en); };
-    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      if (b.dataset.act === 'pause') {
-        if (m.paused) { paused = false; m.play().catch(() => {}); } else { paused = true; m.pause(); }
-        set(b, m.paused ? '#i-play' : '#i-pause', m.paused ? 'Play video' : 'Pause video', m.paused ? '播放影片' : '暫停影片');
-      } else {
-        m.muted = !m.muted;
-        if (!m.muted && m.paused) { paused = false; m.play().catch(() => {}); }
-        set(b, m.muted ? '#i-mute' : '#i-sound', m.muted ? 'Turn sound on' : 'Turn sound off', m.muted ? '開啟聲音' : '關閉聲音');
-      }
-    }));
-    if (still) set(box.querySelector('[data-act=pause]'), '#i-play', 'Play video', '播放影片');
+    const pauseBtn = box.querySelector('[data-act=pause]');
+    const soundBtn = box.querySelector('[data-act=sound]');
+    const set = (b, icon, en, cn) => { b.querySelector('use').setAttribute('href', icon); b.setAttribute('aria-label', zh ? cn : en); };
+    const load = () => { if (!m.getAttribute('src') && m.dataset.src) { m.src = m.dataset.src; m.preload = 'auto'; } };
+    const play = () => { load(); m.play().catch(() => {}); };
+    const showState = () => set(pauseBtn, m.paused ? '#i-play' : '#i-pause', m.paused ? 'Play video' : 'Pause video', m.paused ? '播放影片' : '暫停影片');
+    m.addEventListener('play', showState);
+    m.addEventListener('pause', showState);
+    pauseBtn.addEventListener('click', () => { if (m.paused) play(); else m.pause(); });
+    soundBtn.addEventListener('click', () => {
+      m.muted = !m.muted;
+      if (!m.muted && m.paused) play();
+      set(soundBtn, m.muted ? '#i-mute' : '#i-sound', m.muted ? 'Turn sound on' : 'Turn sound off', m.muted ? '開啟聲音' : '關閉聲音');
+    });
+    showState();
+    if (wide && !still && !saveData) {
+      // start only after the page has finished loading, so the video never delays the page
+      if (document.readyState === 'complete') play(); else addEventListener('load', play, { once: true });
+    }
   });
 
   // click-to-play videos
@@ -142,16 +140,40 @@
     m.addEventListener('play', () => { box.classList.add('on'); m.controls = true; });
   });
 
-  // quote forms: this design preview has nowhere to send, so it says so plainly
-  document.querySelectorAll('form.q').forEach(f => f.addEventListener('submit', e => {
+  // ---- quote form: sends to /api/quote; the phone number is always the fallback ----
+  const started = Date.now();
+  document.querySelectorAll('form.q').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!f.reportValidity()) return;
     const ok = f.querySelector('.ok');
-    const name = f.elements.name.value.trim();
-    ok.textContent = f.dataset.lang === 'zh'
-      ? `謝謝${name ? '，' + name : ''}！這是網站設計預覽，表單尚未連線送出。現在預約請撥中文專線 (510) 255-6789。`
-      : `Thanks${name ? ', ' + name : ''}. This is a design preview, so the form doesn't send yet. To book now, call (510) 606-6789.`;
+    const btn = f.querySelector('button[type=submit]');
+    const phone = zh ? '(510) 255-6789' : '(510) 606-6789';
+    const data = Object.fromEntries(new FormData(f));
+    data.lang = zh ? 'zh' : 'en';
+    data.page = location.pathname;
+    data.elapsed = Date.now() - started;
+    btn.disabled = true;
+    ok.hidden = true;
+    let sent = false;
+    try {
+      const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      sent = res.ok && (await res.json()).ok === true;
+    } catch { sent = false; }
+    btn.disabled = false;
+    ok.classList.toggle('err', !sent);
+    if (sent) {
+      const name = (data.name || '').trim();
+      ok.textContent = zh
+        ? `謝謝${name ? '，' + name : ''}！我們已收到您的資料，會盡快與您聯絡。急著預約請直接撥中文專線 ${phone}。`
+        : `Thanks${name ? ', ' + name : ''}! We've got your details and will contact you soon. In a hurry? Call ${phone}.`;
+      track('generate_lead', { form_id: f.id, language: data.lang, page_location: location.href });
+      if (window.SSM && window.SSM.adsLeadSendTo && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: window.SSM.adsLeadSendTo });
+      f.reset();
+    } else {
+      ok.textContent = zh
+        ? `抱歉，表單暫時無法送出。請直接撥中文專線 ${phone}，我們馬上為您估價。`
+        : `Sorry, the form couldn't be sent just now. Please call ${phone} and we'll quote you right away.`;
+    }
     ok.hidden = false;
-    f.reset();
   }));
 }

@@ -1,38 +1,76 @@
-# Seven Stars Movers — website redesign
+# Seven Stars Movers — website
 
-A bright, bilingual (English / 繁體中文) redesign of sevenstarsmovers.com, built from the
-2026-12-19 redesign plan. One page holds all 14 views; the hash picks the view.
+A bright, bilingual (English / 繁體中文) website for Seven Stars Movers (七星搬運), Fremont, CA.
+Every page has its own address, and each English page has a Chinese twin under `/zh/`:
 
-| English | 中文 |
-| --- | --- |
-| `#home` | `#zh` |
-| `#services` | `#zh-services` |
-| `#rates` | `#zh-rates` |
-| `#local-moving` | `#zh-local-moving` |
-| `#piano-moving` | `#zh-piano-moving` |
-| `#last-minute-movers` | `#zh-last-minute-movers` |
-| `#about` | `#zh-about` |
-| `#quote` | `#zh-quote` |
+| Page | English | 中文 |
+| --- | --- | --- |
+| Home | `/` | `/zh/` |
+| All services | `/services/` | `/zh/services/` |
+| Rates | `/rates/` | `/zh/rates/` |
+| Local & California moves | `/local-moving/` | `/zh/local-moving/` |
+| Piano moving | `/piano-moving/` | `/zh/piano-moving/` |
+| Last-minute movers | `/last-minute-movers/` | `/zh/last-minute-movers/` |
+| About | `/about/` | `/zh/about/` |
+| Free quote | `/quote/` | `/zh/quote/` |
 
-A hash can also name a section inside a page, which opens that page and scrolls to it:
-`#long-distance`, `#small-business`, `#large-items`, `#junk-removal` on the services page
-(`#zh-…` for Chinese). The six services follow the client's content brief (Lucy, website-content-byLucy.md).
+Sections of the services page have their own anchors: `#long-distance`, `#local`, `#small-business`,
+`#piano`, `#large-items`, `#junk-removal`. Old one-page links such as `/#rates` or `/#zh-about` are
+forwarded to the new addresses by `public/js/site.js`.
 
-## Files
+## Editing: change `src/`, then build
 
-Everything in `public/` is the website, and only `public/` is deployed.
+The pages in `public/` are **generated**. Edit the source in `src/`, then run:
 
-- `public/index.html` — all views, shared header, quote band and footer. The logo is the original
-  red Seven Stars mark from the old site, inlined as an SVG symbol (`public/assets/logo.svg` is the source).
-- `public/css/site.css` — styles. Brand red `#E31E26` (from the logo), sunny yellow `#FFD23F`.
-- `public/js/site.js` — view switching, language switch, hero video controls, demo form handling.
-- `public/assets/img/` — real job and team photos. `job-*.jpg` with descriptive names are the client's own
-  photos from their Google Drive folder, resized to 1280px with location and camera data removed.
-- The header measures itself (`fit()` in `site.js`): if the menu would touch the logo or buttons, it hides
-  the phone number, then switches to the menu button, so no language or font can make them overlap.
-- `public/_headers` — response headers for the live site (currently `noindex`, see below).
-- Videos stream from the client's Wix media CDN (`video.wixstatic.com`).
-- `cloudflare.config.ts`, `package.json` — Cloudflare deploy setup.
+```bash
+npm run build
+```
+
+- `src/site.json` — the site's facts and every page's title, description and menu name. Also the
+  Google Analytics settings (see below). The domain used for links and search data is `origin`.
+- `src/pages/en/*.html`, `src/pages/zh/*.html` — the body of each page. One `<h1>` each.
+  `<div data-band></div>` marks where the red quote section goes.
+- `src/partials/{en,zh}/` — header, quote section (`band.html`), footer and phone bar, shared by all pages.
+  `src/partials/sprite.svg` holds the icons and the logo.
+- `scripts/build.mjs` — puts each page together with its search tags (title, description, canonical,
+  hreflang, Open Graph), structured data (MovingCompany, FAQPage from the page's own questions,
+  BreadcrumbList, the rates as Service offers), and writes `404.html`, `sitemap.xml`, `robots.txt` and
+  `llms.txt`. It stops with a list of problems if a page has no or two `<h1>`, an image has no size,
+  a link points to a missing file or anchor, or an internal "to confirm" note is left on a page.
+
+Edited directly (not generated): `public/css/site.css`, `public/js/site.js`, `public/_headers`,
+and the images and videos in `public/assets/`.
+
+- `public/assets/img/og/` — 1200×630 images for link previews, one per page.
+- `public/assets/video/` — the three videos, hosted with the site. `hero.mp4` is compressed to 1.8 MB.
+  Phones, data saver and reduced-motion visitors only get the still image; on desktop the video starts
+  after the page has loaded.
+- The header measures itself (`fit()` in `site.js`): when the menu would touch the logo or buttons it
+  hides the phone number, then switches to the menu button, then shortens the logo on small phones.
+
+## Quote form
+
+Both forms post to `/api/quote`, handled by the Worker in `src/worker.js`, which emails the lead to
+info@sevenstarsmovers.com. Bots are filtered with a hidden field and a minimum fill time.
+On success the page thanks the visitor and sends `generate_lead` to Google Analytics; if sending fails
+it asks them to call. Every `tel:` click sends `click_to_call`.
+
+**Email is not switched on yet.** It needs Cloudflare Email Service, which needs the
+sevenstarsmovers.com domain on Cloudflare. Until then `/api/quote` answers 503 and the visitor sees
+the phone number. To switch it on:
+
+1. Add sevenstarsmovers.com to the Cloudflare account and onboard it to Email Service
+   (sending address `quotes@sevenstarsmovers.com`, or change `FROM` in `src/worker.js`).
+2. Uncomment the `EMAIL` binding in `cloudflare.config.ts` and deploy.
+
+## Analytics
+
+Fill in `src/site.json` → `analytics` and rebuild:
+
+- `ga4`: the GA4 measurement ID (`G-…`). Adds the Google tag to every page.
+- `adsLeadSendTo`: the Google Ads lead conversion (`AW-…/…`). Fired when a quote is sent.
+
+Mark `generate_lead` and `click_to_call` as key events in GA4.
 
 ## Preview
 
@@ -40,15 +78,16 @@ Everything in `public/` is the website, and only `public/` is deployed.
 npm run preview
 ```
 
-Then open http://localhost:8766.
+Then open http://localhost:8766. This serves the pages only; to try the quote form's Worker as well,
+run `npm run dev` (http://localhost:5173).
 
 ## Deploy to Cloudflare
 
-Live at https://sevenstarsmovers.ntd-digital-geo.workers.dev. It runs as the `sevenstarsmovers` Worker,
-static files only, in the **NTD Digital GEO** Cloudflare account. Deploys use Cloudflare's `cf` CLI
-(Node.js 22.19 or later).
+Live at https://sevenstarsmovers.ntd-digital-geo.workers.dev as the `sevenstarsmovers` Worker in the
+**NTD Digital GEO** Cloudflare account. A push to `main` on GitHub deploys automatically
+(Workers Builds runs `npm run deploy`). Deploys use Cloudflare's `cf` CLI (Node.js 22.19 or later).
 
-Once per computer:
+By hand, once per computer:
 
 ```bash
 npm install
@@ -58,27 +97,30 @@ npm install
 npx cf auth login
 ```
 
-`cf auth login` opens the browser to sign in to Cloudflare. `cf` keeps its own login and does not
-reuse a Wrangler one. `npx cf auth whoami` shows who is signed in.
-
-Then, after each change:
+Then:
 
 ```bash
 npm run deploy
 ```
 
-This uploads `public/` and switches all traffic to the new version. To check what would be
-uploaded without changing anything, run `npx cf deploy ./public --dry-run`. Settings (Worker name,
-account, workers.dev URL) live in `cloudflare.config.ts`. For CI, set `CLOUDFLARE_API_TOKEN`; the
-account ID is already in the config.
+This builds the pages, bundles the Worker and uploads `public/` as static files. Settings live in
+`cloudflare.config.ts`. For CI, set `CLOUDFLARE_API_TOKEN`.
 
-Search engines are told not to index the site (`X-Robots-Tag: noindex` in `public/_headers`),
-so this preview does not compete with sevenstarsmovers.com. Delete those lines when it goes live.
+Preview branches in Workers Builds need the preview command `npm run build && npx cf previews deploy`
+(the older `npx cf previews deploy ./public` no longer works now that the site has a Worker).
+
+### Search engines
+
+`public/_headers` sends `X-Robots-Tag: noindex` everywhere except `www.sevenstarsmovers.com` and
+`sevenstarsmovers.com`, so the workers.dev test address stays out of Google while the real domain
+can be indexed. The canonical address is `https://www.sevenstarsmovers.com`; when the domain is moved
+here, redirect `sevenstarsmovers.com` to `www`.
 
 ## Before going live
 
-- Connect the two quote forms (`#qf-en`, `#qf-zh`) to the Wix form or email; today they only show a notice.
-- Yellow "to confirm" marks: how travel to the first address is billed, quote reply time,
-  years in business (10+ or 14), owner name, and owner and Mia portraits.
-- Privacy Policy, Terms and Accessibility pages are not linked yet.
-- Remove the `noindex` rule in `public/_headers`, and add the client's domain to the Worker.
+- Confirm with the client: the founder's name, years in business, how travel to the first address is
+  billed, and quote reply time (these were removed from the pages until confirmed).
+- Turn on quote email (above) and add the GA4 / Google Ads IDs.
+- Privacy Policy, Terms and Accessibility are named in the footer and form but have no pages yet.
+- After launch: submit `sitemap.xml` in Google Search Console, run PageSpeed Insights on the home and
+  rates pages, and review Cloudflare's AI crawler settings so AI search can read the site.
