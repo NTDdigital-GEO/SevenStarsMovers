@@ -101,6 +101,31 @@
   keepHash();
   addEventListener('hashchange', keepHash);
 
+  // ---- phones: the Call / Free quote bar steps aside while the page's own buttons or the quote form are on screen ----
+  const mbar = document.querySelector('.mbar');
+  const own = [document.querySelector('main .btns'), ...document.querySelectorAll('form.q')].filter(Boolean);
+  if (mbar && own.length && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const inView = e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    // decided once straight away, so the bar does not flash on pages that open on their own buttons
+    own.forEach(e => { if (inView(e)) seen.add(e); });
+    mbar.classList.toggle('off', seen.size > 0);
+    const io = new IntersectionObserver(list => {
+      list.forEach(i => { if (i.isIntersecting) seen.add(i.target); else seen.delete(i.target); });
+      mbar.classList.toggle('off', seen.size > 0);
+    });
+    own.forEach(e => io.observe(e));
+  }
+
+  // ---- phones: review and photo-step rows scroll sideways (css/site.css); name them and let the keyboard reach them ----
+  document.querySelectorAll('.g3, .pstep').forEach(row => {
+    const steps = row.classList.contains('pstep');
+    if (!steps && [...row.children].some(c => !c.classList.contains('rev'))) return;
+    row.tabIndex = 0;
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', steps ? (zh ? '步驟照片' : 'Step-by-step photos') : (zh ? '客戶評價' : 'Customer reviews'));
+  });
+
   // ---- hero video: phones, data saver and reduced motion get the still image only ----
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);

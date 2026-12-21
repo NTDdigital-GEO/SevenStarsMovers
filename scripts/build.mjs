@@ -198,6 +198,57 @@ function header(lang, path, altHref) {
   return h;
 }
 
+// Chinese headings: each word is wrapped in <span class="w"> (no line break inside it), so a heading
+// never breaks in the middle of a word such as 怎麼 or 步驟. Headings that already use .nw are left alone.
+const words = new Intl.Segmenter("zh-Hant", { granularity: "word" });
+const OPENERS = /^[「『（《〈“‘(\[$#＃]+$/u;
+const ENDS_CLAUSE = /[，。、？！：；,.?!:;）」』》]$/u;
+function keepWords(chunk) {
+  // 1. words, with punctuation joined to the word it belongs to
+  const toks = [];
+  let lead = "";
+  for (const { segment, isWordLike } of words.segment(chunk)) {
+    if (/^\s+$/.test(segment)) { toks.push({ t: segment, space: true }); continue; }
+    if (isWordLike) { toks.push({ t: lead + segment, one: !lead && [...segment].length === 1 && /\p{Script=Han}/u.test(segment) }); lead = ""; continue; }
+    if (OPENERS.test(segment)) { lead += segment; continue; }
+    const last = toks[toks.length - 1];
+    if (last && !last.space) { last.t += segment; last.closed = true; } else { toks.push({ t: lead + segment }); lead = ""; }
+  }
+  if (lead) toks.push({ t: lead });
+  // 2. single characters (的, 灣+區, 搬+完) join their neighbours: a run of them becomes one word,
+  //    a lone one joins the word before it, or the word after it at the start of a clause
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    if (!toks[i].one) { out.push(toks[i]); continue; }
+    let j = i;
+    let t = "";
+    let closed = false;
+    while (j < toks.length && toks[j].one && !closed) { t += toks[j].t; closed = !!toks[j].closed; j++; }
+    const prev = out[out.length - 1];
+    const next = toks[j];
+    if (j - i === 1 && prev && !prev.space && !ENDS_CLAUSE.test(prev.t)) prev.t += t;
+    else if (j - i === 1 && !closed && next && !next.space) next.t = t + next.t;
+    else out.push({ t });
+    i = j - 1;
+  }
+  // 3. <wbr> marks where a line may break
+  let html = "";
+  out.forEach((k, i) => {
+    if (k.space) { html += k.t; return; }
+    if (i && !out[i - 1].space) html += "<wbr>";
+    html += [...k.t].length > 1 ? `<span class="w">${k.t}</span>` : k.t;
+  });
+  return html;
+}
+const zhHeadings = (content) =>
+  content.replace(/<(h[123])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) =>
+    inner.includes('class="nw"') || inner.includes("&") ? m : `<${tag}${attrs}>${inner.replace(/[^<>]+(?=<|$)/g, keepWords)}</${tag}>`);
+
+// The quote section, or with <div data-band data-h1="…"></div> the same section opening the page under that heading.
+const BAND = /<div data-band(?: data-h1="([^"]*)")?><\/div>/;
+const band = (lang, content) =>
+  content.replace(BAND, (m, h1) => (h1 ? partial(lang, "band").replace(/<h2>[\s\S]*?<\/h2>/, `<h1>${h1}</h1>`) : partial(lang, "band")));
+
 // The first screen's images load first; everything below stays lazy.
 function firstScreen(content) {
   return content.replace(/^([\s\S]*?<\/section>)/, (first) => {
@@ -245,8 +296,9 @@ for (const page of site.pages) {
     const other = lang === "en" ? "zh" : "en";
     const p = page[lang];
     let content = conditionals(read(src("pages", lang, `${page.key}.html`)));
-    if (page.band !== false && !content.includes("<div data-band></div>")) problems.push(`${lang}/${page.key}: no <div data-band></div>`);
-    content = firstScreen(content.replace("<div data-band></div>", partial(lang, "band")));
+    if (page.band !== false && !BAND.test(content)) problems.push(`${lang}/${page.key}: no <div data-band></div>`);
+    content = firstScreen(band(lang, content));
+    if (lang === "zh") content = zhHeadings(content);
     const canonical = O + p.path;
     const html =
       head({

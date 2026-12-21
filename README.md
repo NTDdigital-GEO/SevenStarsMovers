@@ -32,7 +32,10 @@ npm run build
 - `src/site.json` — the site's facts and every page's title, description and menu name. Also the
   Google Analytics settings (see below). The domain used for links and search data is `origin`.
 - `src/pages/en/*.html`, `src/pages/zh/*.html` — the body of each page. One `<h1>` each.
-  `<div data-band></div>` marks where the red quote section goes.
+  `<div data-band></div>` marks where the red quote section goes. On the quote page it opens the page
+  instead: `<div data-band data-h1="…"></div>` puts the section first, with that text as the page's `<h1>`.
+  In Chinese headings the build wraps each word so a line never breaks inside one; to choose the
+  breaks yourself, wrap the phrases in `<span class="nw">`.
 - `src/partials/{en,zh}/` — header, quote section (`band.html`), footer and phone bar, shared by all pages.
   `src/partials/sprite.svg` holds the icons and the logo.
 - `scripts/build.mjs` — puts each page together with its search tags (title, description, canonical,

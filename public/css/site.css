@@ -44,7 +44,7 @@ html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 .split.flip>:first-child{order:2}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--red);color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(163,40,45,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--red);color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(163,40,45,.25)}
 .btn:hover{background:var(--red-d);border-color:var(--red-d);color:#fff;transform:translateY(-1px)}
 .btn.line{background:#fff;color:var(--ink);border-color:#D9D3C4;box-shadow:none}
 .btn.line:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
@@ -193,11 +193,16 @@ nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--r
 .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--sun-l);display:grid;place-items:center;font-size:20px;line-height:1;color:var(--red-d)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 0 20px;color:var(--mut)}
+@media (min-width:1001px){
+  .wrap:has(>.faq){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);align-items:start}
+  .wrap:has(>.faq)>.head{margin:0}
+  .wrap:has(>.faq)>.faq{max-width:none}
+}
 
 /* quote band + form */
 .qband{background:var(--red);color:#fff}
 .qband .split{align-items:start}
-.qband h2{color:#fff}
+.qband h1,.qband h2{color:#fff}
 .qband .lead{color:#fff;opacity:.95;margin:14px 0 24px}
 .qband ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;font-weight:600}
 .qband li{display:flex;gap:10px;align-items:center}
@@ -210,7 +215,7 @@ form.q{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,3v
 form.q h3{font-size:22px}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:grid;gap:6px;font-weight:700;font-size:14px}
-input,select,textarea{font:16px/1.4 inherit;font-family:inherit;padding:13px 14px;border:1.5px solid #DCD5C6;border-radius:12px;background:#fff;color:var(--ink);min-height:50px;width:100%}
+input,select,textarea{font-family:inherit;font-size:16px;line-height:1.4;padding:13px 14px;border:1.5px solid #DCD5C6;border-radius:12px;background:#fff;color:var(--ink);min-height:50px;width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-offset:0;border-color:var(--ink)}
 form.q .btn{width:100%;margin-top:4px}
 .fine{font-size:13px;color:var(--mut)}
@@ -245,7 +250,7 @@ form.q .btn:disabled{opacity:.6;cursor:wait}
 .badge{position:absolute;top:-14px;left:30px;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
 .price{font-size:clamp(40px,4vw,52px);font-weight:800;line-height:1}
 .price small{font-size:18px;color:var(--mut);font-weight:600}
-.plan ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:10px;flex:1}
+.plan ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:10px;align-content:start;flex:1}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li svg{width:20px;height:20px;color:var(--red);flex:none;margin-top:3px}
 .plan .btn{width:100%}
@@ -263,6 +268,8 @@ form.q .btn:disabled{opacity:.6;cursor:wait}
 
 /* services page */
 .nw{display:inline-block}
+/* Chinese headings: the build wraps each word in .w, so a line never breaks inside one */
+.w{white-space:nowrap}
 .sec h2{margin:14px 0 16px}
 .sec .more{margin-top:22px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -316,6 +323,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600}
 footer a:hover{color:var(--red-d)}
 .legal{border-top:1px solid var(--line);grid-column:1/-1;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:14px;color:var(--mut)}
 .mbar{display:none}
+/* js/site.js hides the phone bar while the page's own buttons or the quote form are on screen */
+.mbar.off{transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
 
 /* Header space: js/site.js measures the header and adds .nophone, then .compact,
    when the menu would run into the logo or the buttons, so no language or font can overlap. */
@@ -337,7 +346,8 @@ header.site.tiny .brand span{display:none}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .g3{grid-template-columns:minmax(0,1fr)}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3>:last-child:nth-child(odd){grid-column:1/-1}
   .split,.hero .split{grid-template-columns:minmax(0,1fr)}
   .split.flip>:first-child{order:0}
   .plans{grid-template-columns:minmax(0,1fr)}
@@ -363,6 +373,31 @@ header.site.tiny .brand span{display:none}
 }
 @media (max-width:640px){
   .g4{grid-template-columns:minmax(0,1fr)}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .g3>:last-child:nth-child(odd){grid-column:auto}
+  /* rows you swipe sideways: reviews and photo steps. The next card peeks in from the right. */
+  .g3:not(:has(>:not(.rev))),.pstep{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,4vw);padding-block:6px 26px;margin-block:-6px -26px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .g3:not(:has(>:not(.rev)))::-webkit-scrollbar,.pstep::-webkit-scrollbar{display:none}
+  .g3:not(.wrap):not(:has(>:not(.rev))),.pstep{margin-inline:calc(-1*max(20px,4vw));padding-inline:max(20px,4vw)}
+  .g3:not(:has(>:not(.rev)))>*,.pstep>*{flex:0 0 86%;scroll-snap-align:start}
+  /* service cards: a small photo beside the text */
+  .svc{position:relative;padding-left:112px}
+  .svc img{position:absolute;left:0;top:0;width:112px;height:100%;aspect-ratio:auto}
+  .svc div{padding:16px 16px 18px;gap:6px}
+  /* feature cards: icon beside the text */
+  .g4 .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 14px;padding:20px}
+  .g4 .card>*{grid-column:2}
+  .g4 .card>.ico{grid-column:1;grid-row:1/span 3;width:44px;height:44px;border-radius:14px}
+  /* links big enough for a thumb */
+  .top .wrap{padding-block:0}
+  .top a{display:inline-flex;align-items:center;min-height:44px}
+  .lang{min-height:44px}
+  .contact{gap:0}
+  .contact a{min-height:44px}
+  .more{padding-block:9px;margin-block:-9px}
+  .sec .more{margin-top:13px}
+  footer ul{gap:0}
+  footer li a,.legal a{display:inline-flex;align-items:center;min-height:44px}
   .top .wrap>span:not(:last-child){display:none}
   .top .wrap{justify-content:center}
   .hact .btn{display:none}
@@ -371,7 +406,6 @@ header.site.tiny .brand span{display:none}
   .brand svg{width:44px;height:44px}
   .brand b{font-size:17px}
   .fr{grid-template-columns:minmax(0,1fr)}
-  .pstep{grid-template-columns:minmax(0,1fr)}
   .steps li::after{display:none}
   .float{position:relative;left:auto;bottom:auto;max-width:none;margin:-36px 12px 0}
   .seal{width:92px;height:92px;top:12px;left:12px;right:auto;bottom:auto}
@@ -380,6 +414,7 @@ header.site.tiny .brand span{display:none}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
   .facts dl{grid-template-columns:minmax(0,1fr)}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+  .mbar{transition:transform .2s}
   .mbar a{flex:1;min-height:50px}
   body{padding-bottom:76px}
 }
