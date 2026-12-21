@@ -70,7 +70,10 @@ the phone number. To switch it on:
 
 Fill in `src/site.json` → `analytics` and rebuild:
 
-- `ga4`: the GA4 measurement ID (`G-…`). Adds the Google tag to every page.
+- `gtm`: the Google Tag Manager container (`GTM-…`), on every page. Add GA4 and Google Ads tags inside
+  Tag Manager; no site change is needed. The site sends two dataLayer events to use as triggers:
+  `generate_lead` (quote sent) and `click_to_call` (phone link tapped).
+- `ga4`: only if you are not using Tag Manager for GA4, or visits are counted twice. The GA4 measurement ID (`G-…`).
 - `adsLeadSendTo`: the Google Ads lead conversion (`AW-…/…`). Fired when a quote is sent.
 
 Mark `generate_lead` and `click_to_call` as key events in GA4.
@@ -127,7 +130,7 @@ here, redirect `sevenstarsmovers.com` to `www`.
 - Turn on quote email (above) and add the GA4 / Google Ads IDs.
 - Have the client review the Privacy Policy, Terms of Service and Accessibility pages. The Privacy Policy's
   Google Analytics and Google Ads paragraphs appear by themselves once those IDs are in `src/site.json`
-  (the `<!--if:ga4-->` and `<!--if:ads-->` blocks in the page source). The Terms cover the website only;
+  (the `<!--if:gtm-->`, `<!--if:ga4-->` and `<!--if:ads-->` blocks in the page source). The Terms cover the website only;
   the real moving terms are in the client's written estimate and moving agreement.
 - Add captions to the videos (the Accessibility page lists their absence as a known limitation).
 - After launch: submit `sitemap.xml` in Google Search Console, run PageSpeed Insights on the home and

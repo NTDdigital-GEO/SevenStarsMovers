@@ -23,8 +23,8 @@ const text = (h) => decode(h.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim(
 const partial = (lang, name) => read(src("partials", lang, `${name}.html`)).trimEnd();
 const sprite = read(src("partials", "sprite.svg")).trimEnd();
 const ogImage = (p) => `/assets/img/og/og-${p.ogKey || p.key}.jpg`;
-// <!--if:ga4-->…<!--/if:ga4-->, <!--if:ads-->…, <!--if:!ga4-->…: kept only when site.json analytics match
-const flags = { ga4: !!(site.analytics && site.analytics.ga4), ads: !!(site.analytics && site.analytics.ga4 && site.analytics.adsLeadSendTo) };
+// <!--if:gtm-->…<!--/if:gtm-->, <!--if:ga4-->…, <!--if:ads-->…, <!--if:!tracking-->…: kept only when site.json analytics match
+const flags = { gtm: !!(site.analytics && site.analytics.gtm), tracking: !!(site.analytics && (site.analytics.gtm || site.analytics.ga4)), ga4: !!(site.analytics && site.analytics.ga4), ads: !!(site.analytics && site.analytics.ga4 && site.analytics.adsLeadSendTo) };
 const conditionals = (h) => h.replace(/<!--if:(!?)(\w+)-->\n?([\s\S]*?)<!--\/if:\1\2-->\n?/g, (m, not, k, body) => (!!flags[k] !== !!not ? body : ""));
 
 function write(path, body) {
@@ -124,6 +124,21 @@ function jsonld(page, lang, content) {
 }
 
 // ---------- page assembly ----------
+// Google Tag Manager: Google's standard snippet, in two parts (high in <head>, and right after <body>)
+function gtmId() {
+  const id = (site.analytics || {}).gtm || "";
+  if (id && !/^GTM-[A-Z0-9]+$/.test(id)) throw new Error(`site.json analytics.gtm is not a container ID: ${id}`);
+  return id;
+}
+const gtmHead = () => gtmId() ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId()}');</script>
+<!-- End Google Tag Manager -->
+` : "";
+const gtmBody = () => gtmId() ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId()}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+` : "";
+
 function analytics() {
   const a = site.analytics || {};
   if (!a.ga4) return "";
@@ -145,7 +160,7 @@ function head({ lang, title, description, canonical, alternates, og, robots, pre
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
+${gtmHead()}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${robots ? `<meta name="robots" content="${robots}">\n` : ""}${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Seven Stars Movers">
@@ -198,7 +213,7 @@ function firstScreen(content) {
 function body(lang, path, key, altHref, content) {
   const skip = lang === "zh" ? "跳到主要內容" : "Skip to main content";
   return `<body>
-<a class="skip" href="#main">${skip}</a>
+${gtmBody()}<a class="skip" href="#main">${skip}</a>
 ${sprite}
 ${partial(lang, "top")}
 ${header(lang, path, altHref)}
