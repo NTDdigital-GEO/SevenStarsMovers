@@ -62,10 +62,13 @@
       && right <= hact.getBoundingClientRect().left - 12
       && !over();
   };
+  const phoneWidth = matchMedia('(max-width:640px)');
   const fit = () => {
     head.classList.remove('nophone', 'compact', 'tight', 'tiny');
-    if (!fits()) head.classList.add('nophone');
-    if (!fits()) { head.classList.add('compact'); closeDd(); }
+    // phones always use the menu button; site.css already shows it before this script runs, so nothing jumps
+    const phone = phoneWidth.matches;
+    if (!phone && !fits()) head.classList.add('nophone');
+    if (phone || !fits()) { head.classList.add('compact'); closeDd(); }
     // narrow phones: drop the logo's second line if the buttons still don't fit
     if (head.classList.contains('compact') && over()) head.classList.add('tight');
     // very small phones: the round logo alone

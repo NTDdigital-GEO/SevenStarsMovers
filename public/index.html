@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="preload" as="image" href="/assets/img/hero-video-poster.jpg" fetchpriority="high">
 <script type="application/ld+json">
@@ -42,6 +42,7 @@
    "@id": "https://www.sevenstarsmovers.com/#business",
    "name": "Seven Stars Movers",
    "alternateName": "七星搬運",
+   "description": "Licensed, insured moving company in Fremont, California (BHGS permit #200885), serving the San Francisco Bay Area in English and Chinese, from $100 an hour for 2 movers and a 26-ft truck.",
    "url": "https://www.sevenstarsmovers.com/",
    "logo": "https://www.sevenstarsmovers.com/icon-512.png",
    "image": "https://www.sevenstarsmovers.com/assets/img/hero-video-poster.jpg",
@@ -55,22 +56,81 @@
     "postalCode": "94538",
     "addressCountry": "US"
    },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.5065918,
+    "longitude": -121.9721124
+   },
+   "hasMap": "https://maps.google.com/?cid=16876196614335173832",
    "areaServed": [
-    "Fremont",
-    "Newark",
-    "Union City",
-    "Hayward",
-    "Milpitas",
-    "San Jose",
-    "Santa Clara",
-    "Sunnyvale",
-    "Cupertino",
-    "Palo Alto",
-    "San Mateo",
-    "Oakland",
-    "San Francisco"
+    {
+     "@type": "City",
+     "name": "Fremont",
+     "sameAs": "https://en.wikipedia.org/wiki/Fremont,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Newark",
+     "sameAs": "https://en.wikipedia.org/wiki/Newark,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Union City",
+     "sameAs": "https://en.wikipedia.org/wiki/Union_City,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Hayward",
+     "sameAs": "https://en.wikipedia.org/wiki/Hayward,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Milpitas",
+     "sameAs": "https://en.wikipedia.org/wiki/Milpitas,_California"
+    },
+    {
+     "@type": "City",
+     "name": "San Jose",
+     "sameAs": "https://en.wikipedia.org/wiki/San_Jose,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Santa Clara",
+     "sameAs": "https://en.wikipedia.org/wiki/Santa_Clara,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Sunnyvale",
+     "sameAs": "https://en.wikipedia.org/wiki/Sunnyvale,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Cupertino",
+     "sameAs": "https://en.wikipedia.org/wiki/Cupertino,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Palo Alto",
+     "sameAs": "https://en.wikipedia.org/wiki/Palo_Alto,_California"
+    },
+    {
+     "@type": "City",
+     "name": "San Mateo",
+     "sameAs": "https://en.wikipedia.org/wiki/San_Mateo,_California"
+    },
+    {
+     "@type": "City",
+     "name": "Oakland",
+     "sameAs": "https://en.wikipedia.org/wiki/Oakland,_California"
+    },
+    {
+     "@type": "City",
+     "name": "San Francisco",
+     "sameAs": "https://en.wikipedia.org/wiki/San_Francisco"
+    }
    ],
    "priceRange": "$100–$135 per hour",
+   "paymentAccepted": "Cash, Check, Zelle",
    "knowsLanguage": [
     "en",
     "zh-Hant"
@@ -109,8 +169,25 @@
    "@id": "https://www.sevenstarsmovers.com/#webpage",
    "url": "https://www.sevenstarsmovers.com/",
    "name": "Seven Stars Movers — Fremont & Bay Area movers, $100/hr",
+   "isPartOf": {
+    "@id": "https://www.sevenstarsmovers.com/#website"
+   },
    "inLanguage": "en",
    "about": {
+    "@id": "https://www.sevenstarsmovers.com/#business"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.sevenstarsmovers.com/#website",
+   "url": "https://www.sevenstarsmovers.com/",
+   "name": "Seven Stars Movers",
+   "alternateName": "七星搬運",
+   "inLanguage": [
+    "en",
+    "zh-Hant"
+   ],
+   "publisher": {
     "@id": "https://www.sevenstarsmovers.com/#business"
    }
   },
@@ -138,7 +215,7 @@
      "name": "Are you licensed and insured?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Seven Stars Movers holds California BHGS household goods permit #200885, and basic moving insurance is included. Ask us about added protection for high-value items."
+      "text": "Yes. Seven Stars Movers holds California BHGS household goods permit #200885, which you can look up on the state’s license search. Basic moving insurance is included. Ask us about added protection for high-value items."
      }
     },
     {
@@ -339,7 +416,7 @@
  </section>
  <section class="band">
   <div class="wrap">
-   <div class="head"><h2>How your move works</h2></div>
+   <div class="head"><h2>How does your move work?</h2></div>
    <ol class="steps">
     <li><h3>Free quote</h3><p>Send your date and addresses, or call. We reply with the right crew size and a written estimate.</p></li>
     <li><h3>Confirm by text</h3><p>Your coordinator confirms the arrival window, the plan and any stairs, elevators or special items.</p></li>
@@ -354,7 +431,7 @@
    <div class="faq">
     <details><summary>How much do movers cost in Fremont?</summary><p>Our Economy move is $100 an hour for 2 movers and a 26-ft truck, with a 2-hour minimum. Standard is $135 an hour for 3 movers plus a one-time fuel fee based on distance. Packing materials and furniture assembly are free.</p></details>
     <details><summary>Are there hidden fees?</summary><p>No. You pay the hourly rate, plus the fuel fee on Standard moves. We give you a written estimate before the move.</p></details>
-    <details><summary>Are you licensed and insured?</summary><p>Yes. Seven Stars Movers holds California BHGS household goods permit #200885, and basic moving insurance is included. Ask us about added protection for high-value items.</p></details>
+    <details><summary>Are you licensed and insured?</summary><p>Yes. Seven Stars Movers holds California BHGS household goods permit #200885, which you can look up on the <a href="https://search.dca.ca.gov/hhm_search">state’s license search</a>. Basic moving insurance is included. Ask us about added protection for high-value items.</p></details>
     <details><summary>Do your movers speak English?</summary><p>Your move coordinator handles everything in English by phone and text, and confirms the plan in writing so nothing is lost on move day. Many of our crew members also speak Mandarin.</p></details>
     <details><summary>Can you move me this week?</summary><p>Often, yes. Call (510) 606-6789 and we'll check the schedule while you're on the phone.</p></details>
     <details><summary>Which areas do you serve?</summary><p>Fremont, Newark, Union City, Hayward, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino, Palo Alto, San Mateo, Oakland, San Francisco and the rest of the Bay Area, plus moves within California and <a href="/services/#long-distance">long-distance moves to more than 40 states</a>.</p></details>
@@ -400,7 +477,7 @@
     <li><a href="tel:+15102556789">中文 (510) 255-6789</a></li>
     <li><a href="mailto:info@sevenstarsmovers.com">info@sevenstarsmovers.com</a></li>
    </ul>
-   <p style="margin-top:10px">CA BHGS household goods permit #200885</p>
+   <p style="margin-top:10px">CA BHGS household goods permit #200885 · <a href="https://search.dca.ca.gov/hhm_search">Check it with the state</a></p>
   </div>
   <div>
    <h4>Services</h4>

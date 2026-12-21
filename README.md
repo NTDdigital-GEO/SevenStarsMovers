@@ -126,6 +126,9 @@ addresses are public but marked noindex; `previewUrls` in `cloudflare.config.ts`
 can be indexed. The canonical address is `https://www.sevenstarsmovers.com`; when the domain is moved
 here, redirect `sevenstarsmovers.com` to `www`.
 
+`public/_redirects` sends the old Wix addresses (`/home-1`, `/plans-pricing`, …) to the matching new pages.
+Edit it by hand; the build does not touch it.
+
 ## Before going live
 
 - Confirm with the client: the founder's name, years in business, how travel to the first address is

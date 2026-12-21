@@ -32,6 +32,10 @@
       "San Francisco"
     ],
     "priceRange": "$100–$135 per hour",
+    "paymentAccepted": "Cash, Check, Zelle",
+    "hasMap": "https://maps.google.com/?cid=16876196614335173832",
+    "geo": { "latitude": 37.5065918, "longitude": -121.9721124 },
+    "description": "Licensed, insured moving company in Fremont, California (BHGS permit #200885), serving the San Francisco Bay Area in English and Chinese, from $100 an hour for 2 movers and a 26-ft truck.",
     "sameAs": [
       "https://www.yelp.com/biz/seven-stars-movers-cupertino",
       "https://www.thumbtack.com/ca/fremont/moving-companies/seven-stars-movers/service/571297382700597256",
@@ -52,7 +56,7 @@
         "path": "/zh/",
         "nav": "首頁",
         "title": "七星搬運｜Fremont 灣區搬家，每小時 $100 起",
-        "description": "七星搬運：Fremont 灣區搬家公司，2 位師傅＋26 呎卡車每小時 $100，最低 2 小時，搬家材料免費、家具免費拆裝，Yelp 5.0 分，全程中文溝通。"
+        "description": "七星搬運：Fremont 灣區搬家公司，2 位師傅＋26 呎卡車每小時 $100，最低 2 小時，材料免費、家具免費拆裝，Yelp 5.0 分，全程中文溝通。"
       }
     },
     {
@@ -61,7 +65,7 @@
       "en": {
         "path": "/services/",
         "nav": "Services",
-        "title": "Moving services: long-distance, local, piano & more — Seven Stars Movers",
+        "title": "Bay Area moving services: local, piano & junk — Seven Stars",
         "description": "Seven Stars Movers services: Bay Area local moves, long-distance moves to 40+ states, small business moves, pianos, large and valuable items, and junk removal."
       },
       "zh": {
@@ -77,13 +81,13 @@
       "en": {
         "path": "/rates/",
         "nav": "Rates",
-        "title": "Moving rates — Seven Stars Movers",
+        "title": "Fremont & Bay Area moving rates from $100/hr — Seven Stars",
         "description": "Seven Stars Movers rates: Economy $100/hr for 2 movers and a 26-ft truck, Standard $135/hr for 3 movers. 2-hour minimum, free packing materials, no hidden fees."
       },
       "zh": {
         "path": "/zh/rates/",
         "nav": "收費方案",
-        "title": "收費方案｜七星搬運",
+        "title": "灣區搬家收費方案：2 位師傅＋卡車每小時 $100 起｜七星搬運",
         "description": "七星搬運收費方案：經濟方案 2 位師傅＋26 呎卡車每小時 $100，標準方案 3 位師傅每小時 $135，最低 2 小時，搬家材料免費，不加價、沒有隱藏費用。"
       }
     },
@@ -115,7 +119,7 @@
       "zh": {
         "path": "/zh/piano-moving/",
         "nav": "鋼琴搬運",
-        "title": "灣區鋼琴搬運｜七星搬運",
+        "title": "灣區鋼琴搬運：三角、立式鋼琴安全搬運｜七星搬運",
         "description": "灣區鋼琴搬運：立式鋼琴、小三角、收藏級名琴都能搬。先量好每個門框，鋼琴固定在鋼琴板上運送，到新家放好、組裝完才離開。"
       }
     },

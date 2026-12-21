@@ -34,11 +34,15 @@ function write(path, body) {
 }
 
 // ---------- structured data ----------
+// Cities are named entities, so search engines do not mix up Newark, CA with Newark, NJ
+const wiki = (c) => `https://en.wikipedia.org/wiki/${c.replace(/ /g, "_")}${c === "San Francisco" ? "" : ",_California"}`;
+const cities = B.areaServed.map((c) => ({ "@type": "City", name: c, sameAs: wiki(c) }));
 const business = {
   "@type": "MovingCompany",
   "@id": `${O}/#business`,
   name: B.name,
   alternateName: B.alternateName,
+  description: B.description,
   url: `${O}/`,
   logo: `${O}/icon-512.png`,
   image: `${O}/assets/img/hero-video-poster.jpg`,
@@ -52,8 +56,11 @@ const business = {
     postalCode: B.postalCode,
     addressCountry: "US",
   },
-  areaServed: B.areaServed,
+  geo: { "@type": "GeoCoordinates", ...B.geo },
+  hasMap: B.hasMap,
+  areaServed: cities,
   priceRange: B.priceRange,
+  paymentAccepted: B.paymentAccepted,
   knowsLanguage: ["en", "zh-Hant"],
   contactPoint: [
     { "@type": "ContactPoint", telephone: B.telephone, contactType: "customer service", availableLanguage: ["English"] },
@@ -91,7 +98,7 @@ function rateService(lang, url) {
     name: zh ? "灣區搬家服務" : "Bay Area moving service",
     serviceType: zh ? "搬家" : "Moving",
     provider: { "@id": business["@id"] },
-    areaServed: B.areaServed,
+    areaServed: cities,
     offers: [
       offer(zh ? "經濟方案：2 位師傅＋26 呎卡車" : "Economy: 2 movers + a 26-ft truck", 100),
       offer(zh ? "標準方案：3 位師傅" : "Standard: 3 movers", 135),
@@ -99,15 +106,42 @@ function rateService(lang, url) {
   };
 }
 
+// The service(s) each page describes: [English name, Chinese name, anchor on the page]
+const SERVICES = {
+  services: [
+    ["Long-distance moving", "長途搬運", "long-distance"],
+    ["Local moving", "本地搬家", "local"],
+    ["Small business moving", "小商家搬遷", "small-business"],
+    ["Piano moving", "鋼琴搬運", "piano"],
+    ["Large and valuable item moving", "大型與貴重物品搬運", "large-items"],
+    ["Junk removal and disposal", "廢舊物品清運", "junk-removal"],
+  ],
+  "local-moving": [["Local and California moving", "灣區本地與加州境內搬家"]],
+  "piano-moving": [["Piano moving", "鋼琴搬運"]],
+  "last-minute-movers": [["Last-minute moving", "臨時搬家"]],
+};
+const services = (page, lang, url) =>
+  (SERVICES[page.key] || []).map(([en, zh, anchor]) => ({
+    "@type": "Service",
+    "@id": anchor ? `${url}#${anchor}` : `${url}#service`,
+    name: lang === "zh" ? zh : en,
+    serviceType: lang === "zh" ? zh : en,
+    url: anchor ? `${url}#${anchor}` : url,
+    provider: { "@id": business["@id"] },
+    ...(anchor === "long-distance" ? {} : { areaServed: cities }),
+  }));
+
 function jsonld(page, lang, content) {
   const p = page[lang];
   const url = O + p.path;
   const home = site.pages[0][lang];
   const graph = [
     business,
-    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: p.title, inLanguage: HTML_LANG[lang], about: { "@id": business["@id"] } },
+    { "@type": page.key === "about" ? "AboutPage" : "WebPage", "@id": `${url}#webpage`, url, name: p.title, isPartOf: { "@id": `${O}/#website` }, inLanguage: HTML_LANG[lang], about: { "@id": business["@id"] } },
   ];
-  if (page.key !== "home") {
+  if (page.key === "home") {
+    graph.push({ "@type": "WebSite", "@id": `${O}/#website`, url: `${O}/`, name: B.name, alternateName: B.alternateName, inLanguage: ["en", "zh-Hant"], publisher: { "@id": business["@id"] } });
+  } else {
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -119,6 +153,7 @@ function jsonld(page, lang, content) {
   const f = faq(content);
   if (f) graph.push(f);
   if (page.key === "rates") graph.push(rateService(lang, url));
+  graph.push(...services(page, lang, url));
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1).replace(/</g, "\\u003c");
   return `<script type="application/ld+json">\n${json}\n</script>`;
 }
@@ -178,7 +213,7 @@ ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta pro
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+${/* the Chinese font only on Chinese pages: its stylesheet is large */ ""}<link href="https://fonts.googleapis.com/css2?${lang === "zh" ? "family=Noto+Sans+TC:wght@400;500;700;900&" : ""}family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 ${preload ? `<link rel="preload" as="image" href="${preload}" fetchpriority="high">\n` : ""}${ld ? ld + "\n" : ""}${analytics()}</head>`;
 }

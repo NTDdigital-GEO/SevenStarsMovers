@@ -299,6 +299,13 @@ form.q .btn:disabled{opacity:.6;cursor:wait}
 .callband{background:var(--sun)}
 .callband .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-block:40px}
 .callband p{font-size:18px;font-weight:600;margin-top:6px}
+/* plan comparison table */
+.cmp{width:100%;max-width:920px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.cmp caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmp th,.cmp td{padding:14px 20px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;background:var(--sun-l);font-size:18px;font-weight:800}
+.cmp tbody th{width:32%;font-weight:600;color:var(--mut)}
+.cmp td{width:34%;font-weight:600}
 .facts{background:#fff;border-radius:24px;padding:30px;display:grid;gap:18px;box-shadow:var(--sh)}
 .facts dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .facts dt{font-size:14px;color:var(--mut);font-weight:600}
@@ -401,6 +408,10 @@ header.site.tiny .brand span{display:none}
   .top .wrap>span:not(:last-child){display:none}
   .top .wrap{justify-content:center}
   .hact .btn{display:none}
+  /* the menu button from the first paint (js/site.js uses the same width), so the page does not jump when the script runs */
+  header.site nav.main:not(.open),header.site .hphone{display:none}
+  header.site .menu{display:inline-flex}
+  header.site .hact{margin-left:auto}
   .lang{padding:6px 12px}
   header.site .wrap{gap:10px}
   .brand svg{width:44px;height:44px}
@@ -413,6 +424,7 @@ header.site.tiny .brand span{display:none}
   .media{margin-bottom:0}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
   .facts dl{grid-template-columns:minmax(0,1fr)}
+  .cmp th,.cmp td{padding:12px}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
   .mbar{transition:transform .2s}
   .mbar a{flex:1;min-height:50px}
