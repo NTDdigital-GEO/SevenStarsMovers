@@ -25,6 +25,11 @@ h2{font-size:clamp(28px,3.2vw,42px)}
 h3{font-size:20px;line-height:1.25}
 p,blockquote{margin:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+/* on red and dark backgrounds the ring is white; over photos and video it is white with a dark inner line */
+.qband :focus-visible,.stats :focus-visible,[style*="background:var(--red)"] :focus-visible{outline-color:#fff}
+.qband form.q :focus-visible{outline-color:var(--ink)}
+.vctl button:focus-visible,.play:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--ink)}
+@media (min-width:901px){.panel :focus-visible{outline-color:#fff}}
 [hidden]{display:none!important}
 html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 
@@ -44,7 +49,7 @@ html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 .split.flip>:first-child{order:2}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--red);color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(163,40,45,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;background:var(--red);color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(163,40,45,.25)}
 .btn:hover{background:var(--red-d);border-color:var(--red-d);color:#fff;transform:translateY(-1px)}
 .btn.line{background:#fff;color:var(--ink);border-color:#D9D3C4;box-shadow:none}
 .btn.line:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
@@ -86,6 +91,9 @@ nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--r
 .hact .btn{min-height:46px;padding:0 18px;font-size:15px}
 .menu{display:none;flex:none;min-width:44px;min-height:44px;width:46px;height:46px;border-radius:12px;border:1.5px solid #D9D3C4;background:#fff;cursor:pointer;align-items:center;justify-content:center}
 .menu svg{width:22px;height:22px}
+/* dims the page behind the open phone menu; a tap on it closes the menu (js/site.js) */
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(28,27,31,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .2s}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--sun-xl) 0%,#fff 100%);padding-block:clamp(36px,5vw,72px) clamp(40px,5vw,72px);overflow:hidden}

@@ -40,11 +40,19 @@
     d.classList.remove('open');
     d.querySelector('.ddb').setAttribute('aria-expanded', 'false');
   });
+  // the phone menu: the button shows a close icon while it is open, and the page behind is dimmed
+  const scrim = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'scrim' }));
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+    scrim.classList.toggle('on', open);
+  };
   const closeMenu = () => {
     closeDd();
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
+    setMenu(false);
   };
+  scrim.addEventListener('click', closeMenu);
 
   // Show the full menu only while it fits between the logo and the buttons; otherwise drop
   // the phone number, then fall back to the menu button. Measured, so it holds in any language or font.
@@ -73,16 +81,15 @@
     if (head.classList.contains('compact') && over()) head.classList.add('tight');
     // very small phones: the round logo alone
     if (head.classList.contains('tight') && over()) head.classList.add('tiny');
+    // wide enough for the full menu again: the phone menu is no longer open
+    if (!head.classList.contains('compact')) setMenu(false);
   };
   fit();
   let raf = 0;
   addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
   if (document.fonts) document.fonts.ready.then(fit);
 
-  menu.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
-  });
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   dds.forEach(d => {
     const b = d.querySelector('.ddb');
     b.addEventListener('click', () => {
@@ -97,6 +104,7 @@
     if (e.key !== 'Escape') return;
     const open = dds.find(d => d.classList.contains('open'));
     if (open) { closeDd(); open.querySelector('.ddb').focus(); }
+    else if (nav.classList.contains('open')) { closeMenu(); menu.focus(); }
   });
 
   // The language switch keeps the section you are on, such as /services/#piano
