@@ -113,6 +113,8 @@ nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--r
 .hero.full .bg{position:absolute;inset:0}
 .hero.full .bg video{width:100%;height:100%;object-fit:cover}
 .hero.full .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,26,.72) 0%,rgba(12,16,26,.5) max(38%,600px),rgba(12,16,26,0) max(68%,900px)),linear-gradient(0deg,rgba(12,16,26,.3) 0%,rgba(12,16,26,0) 28%);pointer-events:none}
+/* .right: the picture sits on the right of the video (piano page), so keep that side when cropping */
+.hero.full.right .bg video{object-position:100% 50%}
 .hero.full .vctl{z-index:2;top:auto;bottom:20px;right:max(20px,4vw)}
 .hero.full .wrap{position:relative;z-index:1;min-height:min(84vh,760px);display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:48px 56px}
 /* text sits straight on the video: no card, white type over a soft shade on the left only */
@@ -127,6 +129,7 @@ nav.main a[aria-current=page],.dd.cur .ddb{color:var(--red-d);background:var(--r
   .panel .kick{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .panel .kick svg,.panel .trust svg{color:var(--sun)}
   .panel .btn{text-shadow:none}
+  .hero.full.right .trust{max-width:460px}
   .panel .btn.line{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.75)}
   .panel .btn.line:hover{background:#fff;color:var(--ink);border-color:#fff}
 }
@@ -346,6 +349,7 @@ header.site.tiny .brand span{display:none}
   .seal{right:8px}
   .media{margin-bottom:34px}
   .hero.full .bg{position:relative;aspect-ratio:16/9}
+  .hero.full.right .bg{aspect-ratio:auto;height:min(100vw,440px)}
   .hero.full .bg::after{display:none}
   .hero.full .vctl{bottom:auto;top:14px}
   .hero.full{background:#fff}

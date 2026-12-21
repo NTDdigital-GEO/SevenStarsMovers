@@ -45,7 +45,7 @@ Edited directly (not generated): `public/css/site.css`, `public/js/site.js`, `pu
 and the images and videos in `public/assets/`.
 
 - `public/assets/img/og/` — 1200×630 images for link previews, one per page.
-- `public/assets/video/` — the three videos, hosted with the site. `hero.mp4` is compressed to 1.8 MB.
+- `public/assets/video/` — the four videos, hosted with the site. `piano-hero.mp4` is a silent montage of the signed-Steinway move, cut so the family is not shown. `hero.mp4` is compressed to 1.8 MB.
   Phones, data saver and reduced-motion visitors only get the still image; on desktop the video starts
   after the page has loaded.
 - The header measures itself (`fit()` in `site.js`): when the menu would touch the logo or buttons it

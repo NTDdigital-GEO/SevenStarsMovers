@@ -116,7 +116,8 @@
     m.addEventListener('play', showState);
     m.addEventListener('pause', showState);
     pauseBtn.addEventListener('click', () => { if (m.paused) play(); else m.pause(); });
-    soundBtn.addEventListener('click', () => {
+    // silent videos have no sound button
+    if (soundBtn) soundBtn.addEventListener('click', () => {
       m.muted = !m.muted;
       if (!m.muted && m.paused) play();
       set(soundBtn, m.muted ? '#i-mute' : '#i-sound', m.muted ? 'Turn sound on' : 'Turn sound off', m.muted ? '開啟聲音' : '關閉聲音');
