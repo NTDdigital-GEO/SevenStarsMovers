@@ -177,40 +177,38 @@
     m.addEventListener('play', () => { box.classList.add('on'); m.controls = true; });
   });
 
-  // ---- quote form: sends to /api/quote; the phone number is always the fallback ----
-  const started = Date.now();
-  document.querySelectorAll('form.q').forEach(f => f.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!f.reportValidity()) return;
+  // ---- quote form: form-mailer's embed.js checks and sends it, then fires these events.
+  // This page shows its own messages; the phone number is always the fallback ----
+  document.querySelectorAll('form.q').forEach(f => {
     const ok = f.querySelector('.ok');
-    const btn = f.querySelector('button[type=submit]');
     const phone = zh ? '(510) 255-6789' : '(510) 606-6789';
-    const data = Object.fromEntries(new FormData(f));
-    data.lang = zh ? 'zh' : 'en';
-    data.page = location.pathname;
-    data.elapsed = Date.now() - started;
-    btn.disabled = true;
-    ok.hidden = true;
-    let sent = false;
-    try {
-      const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      sent = res.ok && (await res.json()).ok === true;
-    } catch { sent = false; }
-    btn.disabled = false;
-    ok.classList.toggle('err', !sent);
-    if (sent) {
-      const name = (data.name || '').trim();
-      ok.textContent = zh
+    const say = (msg, err) => {
+      ok.textContent = msg;
+      ok.classList.toggle('err', err);
+      ok.hidden = false;
+    };
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      ok.hidden = true;
+      // embed.js did not load (blocked or offline), so nothing else would answer
+      if (!window.NTDForm) say(failed, true);
+    });
+    const failed = zh
+      ? `抱歉，表單暫時無法送出。請直接撥中文專線 ${phone}，我們馬上為您估價。`
+      : `Sorry, the form couldn't be sent just now. Please call ${phone} and we'll quote you right away.`;
+    f.addEventListener('ntd-form:success', e => {
+      e.preventDefault();
+      const name = f.elements.Name.value.trim();
+      say(zh
         ? `謝謝${name ? '，' + name : ''}！我們已收到您的資料，會盡快與您聯絡。急著預約請直接撥中文專線 ${phone}。`
-        : `Thanks${name ? ', ' + name : ''}! We've got your details and will contact you soon. In a hurry? Call ${phone}.`;
-      track('generate_lead', { form_id: f.id, language: data.lang, page_location: location.href });
+        : `Thanks${name ? ', ' + name : ''}! We've got your details and will contact you soon. In a hurry? Call ${phone}.`, false);
+      track('generate_lead', { form_id: f.id, language: zh ? 'zh' : 'en', page_location: location.href });
       if (window.SSM && window.SSM.adsLeadSendTo && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: window.SSM.adsLeadSendTo });
-      f.reset();
-    } else {
-      ok.textContent = zh
-        ? `抱歉，表單暫時無法送出。請直接撥中文專線 ${phone}，我們馬上為您估價。`
-        : `Sorry, the form couldn't be sent just now. Please call ${phone} and we'll quote you right away.`;
-    }
-    ok.hidden = false;
-  }));
+    });
+    f.addEventListener('ntd-form:error', e => {
+      e.preventDefault();
+      // things the visitor can fix (check not finished, a field, too fast) get their own message
+      say(/^(network|server_error|not_allowed)$/.test(e.detail.code) ? failed : e.detail.message, true);
+    });
+  });
 }

@@ -229,8 +229,8 @@ form.q .btn{width:100%;margin-top:4px}
 .fine{font-size:13px;color:var(--mut)}
 .ok{background:var(--sun-l);border-radius:12px;padding:14px 16px;font-weight:600;font-size:15px}
 .ok.err{background:var(--red-l);color:var(--red-d)}
-/* spam trap: people never see this field, bots fill it in */
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Turnstile check: keep its space so the form does not jump */
+.ts{min-height:65px}
 form.q{position:relative}
 form.q .btn:disabled{opacity:.6;cursor:wait}
 /* about: the people you deal with */

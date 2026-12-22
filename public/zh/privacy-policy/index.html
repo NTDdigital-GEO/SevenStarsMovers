@@ -305,7 +305,8 @@
     <h2 id="sharing"><span class="w">會經手</span><wbr><span class="w">資料的</span><wbr><span class="w">服務商</span></h2>
     <p>我們只會把資料提供給協助經營網站的服務商，而且只用於該用途：</p>
     <ul>
-     <li><b>Cloudflare：</b>代管本網站，並把報價表單的內容寄到我們的電子信箱。</li>
+     <li><b>Cloudflare：</b>代管本網站，確認報價表單是由真人送出（Cloudflare Turnstile），並把內容寄到我們的電子信箱。</li>
+     <li><b>NTD Digital：</b>我們的網站服務商，負責報價表單的運作，並代我們保存一份報價需求。</li>
      <li><b>Google Fonts：</b>提供網站使用的字型，您的瀏覽器會連到 Google 下載字型。</li>
      <li><b>Google Tag Manager：</b>載入我們使用的統計工具，例如 Google Analytics 或 Google Ads。這些工具可以得知哪些頁面被瀏覽，以及訪客何時點擊撥打電話或送出報價需求。我們不會把您在報價表單填寫的內容傳給這些工具。</li>
     </ul>
@@ -376,5 +377,6 @@
  <a class="btn" href="/zh/quote/">免費報價</a>
 </div>
 <script src="/js/site.js" defer></script>
+<script src="https://form-mailer.ntd-digital.workers.dev/embed.js" defer></script>
 </body>
 </html>

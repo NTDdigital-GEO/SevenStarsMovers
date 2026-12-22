@@ -56,18 +56,16 @@ and the images and videos in `public/assets/`.
 
 ## Quote form
 
-Both forms post to `/api/quote`, handled by the Worker in `src/worker.js`, which emails the lead to
-info@sevenstarsmovers.com. Bots are filtered with a hidden field and a minimum fill time.
-On success the page thanks the visitor and sends `generate_lead` to Google Analytics; if sending fails
-it asks them to call. Every `tel:` click sends `click_to_call`.
+Both forms are sent by the shared **form-mailer** Worker in the **NTD Digital** Cloudflare account
+(site id `sevenstarsmovers`). Its `embed.js`, loaded by every page, adds the Turnstile check, sends the
+form, and form-mailer saves the lead and emails info@sevenstarsmovers.com. `public/js/site.js` shows the
+page's own messages: on success it thanks the visitor and sends `generate_lead`; if sending fails it asks
+them to call. Every `tel:` click sends `click_to_call`.
 
-**Email is not switched on yet.** It needs Cloudflare Email Service, which needs the
-sevenstarsmovers.com domain on Cloudflare. Until then `/api/quote` answers 503 and the visitor sees
-the phone number. To switch it on:
-
-1. Add sevenstarsmovers.com to the Cloudflare account and onboard it to Email Service
-   (sending address `quotes@sevenstarsmovers.com`, or change `FROM` in `src/worker.js`).
-2. Uncomment the `EMAIL` binding in `cloudflare.config.ts` and deploy.
+- A field's `name` is the label shown in the email. form-mailer requires `Name` and `Phone`.
+- A new address for this site (such as the real domain) must be added in two places in NTD Digital:
+  the Turnstile widget and form-mailer's allowed hosts. Otherwise the form cannot be sent from it.
+- Without JavaScript the form posts to `/api/quote`, where `src/worker.js` asks the visitor to call.
 
 ## Analytics
 
@@ -133,7 +131,7 @@ Edit it by hand; the build does not touch it.
 
 - Confirm with the client: the founder's name, years in business, how travel to the first address is
   billed, and quote reply time (these were removed from the pages until confirmed).
-- Turn on quote email (above) and add the GA4 / Google Ads IDs.
+- Add sevenstarsmovers.com and www.sevenstarsmovers.com to Turnstile and form-mailer (above), send a test quote, and add the GA4 / Google Ads IDs.
 - Have the client review the Privacy Policy, Terms of Service and Accessibility pages. The Privacy Policy's
   Google Analytics and Google Ads paragraphs appear by themselves once those IDs are in `src/site.json`
   (the `<!--if:gtm-->`, `<!--if:ga4-->` and `<!--if:ads-->` blocks in the page source). The Terms cover the website only;

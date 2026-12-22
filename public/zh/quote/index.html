@@ -287,12 +287,13 @@
      <li><svg aria-hidden="true"><use href="#i-check"/></svg>加州 BHGS 搬家執照 #200885</li>
     </ul>
    </div>
-   <form class="q" id="qf-zh" action="/api/quote" method="post" data-lang="zh">
+   <form class="q" id="qf-zh" action="/api/quote" method="post" data-ntd-form="sevenstarsmovers" data-theme="light">
     <h3>1 <span class="w">分鐘</span><wbr><span class="w">填寫，</span><wbr><span class="w">免費</span><wbr><span class="w">估價</span></h3>
-    <div class="fr"><label for="zq-name">姓名<input id="zq-name" name="name" autocomplete="name" required></label><label for="zq-phone">電話<input id="zq-phone" name="phone" type="tel" autocomplete="tel" required></label></div>
-    <label for="zq-date">搬家日期<input id="zq-date" name="date" type="date"></label>
-    <div class="fr"><label for="zq-from">搬出地點（城市或郵遞區號）<input id="zq-from" name="from"></label><label for="zq-to">搬入地點（城市或郵遞區號）<input id="zq-to" name="to"></label></div>
-    <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+    <div class="fr"><label for="zq-name">姓名<input id="zq-name" name="Name" autocomplete="name" required></label><label for="zq-phone">電話<input id="zq-phone" name="Phone" minlength="7" type="tel" autocomplete="tel" required></label></div>
+    <label for="zq-date">搬家日期<input id="zq-date" name="Move date" type="date"></label>
+    <div class="fr"><label for="zq-from">搬出地點（城市或郵遞區號）<input id="zq-from" name="Moving from"></label><label for="zq-to">搬入地點（城市或郵遞區號）<input id="zq-to" name="Moving to"></label></div>
+    <input type="hidden" name="Website language" value="中文">
+    <div class="ts" data-ntd-turnstile></div>
     <button class="btn" type="submit">取得免費報價</button>
     <p class="ok" role="status" hidden></p>
     <p class="fine">我們只會用這些資料聯絡您並提供報價，詳見<a href="/zh/privacy-policy/">隱私權政策</a>。</p>
@@ -356,5 +357,6 @@
  <a class="btn" href="/zh/quote/">免費報價</a>
 </div>
 <script src="/js/site.js" defer></script>
+<script src="https://form-mailer.ntd-digital.workers.dev/embed.js" defer></script>
 </body>
 </html>

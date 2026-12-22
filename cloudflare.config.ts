@@ -12,14 +12,6 @@ export default defineConfig({
       notFoundHandling: "404-page",
       runWorkerFirst: ["/api/*"],
     },
-    // Quote form email. Turn on once sevenstarsmovers.com is on Cloudflare and onboarded to Email Service
-    // (add `bindings` to the import above):
-    // env: {
-    //   EMAIL: bindings.sendEmail({
-    //     destinationAddress: "info@sevenstarsmovers.com",
-    //     allowedSenderAddresses: ["quotes@sevenstarsmovers.com"],
-    //   }),
-    // },
     workersDev: true,
     // Preview branches get their own workers.dev URL (public, but marked noindex).
     previewUrls: true,

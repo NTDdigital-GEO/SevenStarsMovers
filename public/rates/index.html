@@ -510,12 +510,13 @@
      <li><svg aria-hidden="true"><use href="#i-check"/></svg>CA BHGS household goods permit #200885</li>
     </ul>
    </div>
-   <form class="q" id="qf-en" action="/api/quote" method="post" data-lang="en">
+   <form class="q" id="qf-en" action="/api/quote" method="post" data-ntd-form="sevenstarsmovers" data-theme="light">
     <h3>Free quote in 1 minute</h3>
-    <div class="fr"><label for="q-name">Name<input id="q-name" name="name" autocomplete="name" required></label><label for="q-phone">Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label></div>
-    <label for="q-date">Move date<input id="q-date" name="date" type="date"></label>
-    <div class="fr"><label for="q-from">Moving from (city or ZIP)<input id="q-from" name="from"></label><label for="q-to">Moving to (city or ZIP)<input id="q-to" name="to"></label></div>
-    <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+    <div class="fr"><label for="q-name">Name<input id="q-name" name="Name" autocomplete="name" required></label><label for="q-phone">Phone<input id="q-phone" name="Phone" minlength="7" type="tel" autocomplete="tel" required></label></div>
+    <label for="q-date">Move date<input id="q-date" name="Move date" type="date"></label>
+    <div class="fr"><label for="q-from">Moving from (city or ZIP)<input id="q-from" name="Moving from"></label><label for="q-to">Moving to (city or ZIP)<input id="q-to" name="Moving to"></label></div>
+    <input type="hidden" name="Website language" value="English">
+    <div class="ts" data-ntd-turnstile></div>
     <button class="btn" type="submit">Get my free quote</button>
     <p class="ok" role="status" hidden></p>
     <p class="fine">We only use this to contact you about your quote. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
@@ -562,5 +563,6 @@
  <a class="btn" href="/quote/">Free quote</a>
 </div>
 <script src="/js/site.js" defer></script>
+<script src="https://form-mailer.ntd-digital.workers.dev/embed.js" defer></script>
 </body>
 </html>

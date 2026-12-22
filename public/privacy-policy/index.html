@@ -305,7 +305,8 @@
     <h2 id="sharing">Who else handles it</h2>
     <p>We share information only with services that help us run the website, and only for that purpose:</p>
     <ul>
-     <li><b>Cloudflare</b> hosts the website and delivers quote form messages to our email inbox.</li>
+     <li><b>Cloudflare</b> hosts the website, checks that quote requests come from people and not bots (Cloudflare Turnstile), and delivers them to our email inbox.</li>
+     <li><b>NTD Digital</b>, our website agency, runs the quote form and stores a copy of quote requests for us.</li>
      <li><b>Google Fonts</b> supplies the website’s typefaces, so your browser connects to Google to load them.</li>
      <li><b>Google Tag Manager</b> loads the measurement tools we use, such as Google Analytics or Google Ads. Those tools can see which pages are opened, and when someone taps to call us or sends a quote request. We do not send them what you type into the quote form.</li>
     </ul>
@@ -375,5 +376,6 @@
  <a class="btn" href="/quote/">Free quote</a>
 </div>
 <script src="/js/site.js" defer></script>
+<script src="https://form-mailer.ntd-digital.workers.dev/embed.js" defer></script>
 </body>
 </html>

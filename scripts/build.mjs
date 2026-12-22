@@ -309,6 +309,7 @@ ${content.trimEnd()}
 ${partial(lang, "footer")}
 ${partial(lang, "mbar")}
 <script src="/js/site.js" defer></script>
+<script src="https://form-mailer.ntd-digital.workers.dev/embed.js" defer></script>
 </body>
 </html>
 `;
