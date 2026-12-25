@@ -65,6 +65,8 @@ html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 .top .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding-block:8px}
 .top a{color:var(--ink);text-decoration:none}
 .top span{display:flex;gap:16px;flex-wrap:wrap}
+.top .topinfo{gap:0}
+.top .topinfo>span+span{margin-left:20px;padding-left:20px;border-left:1.5px solid rgba(0,0,0,.35)}
 header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
@@ -358,6 +360,7 @@ header.site.tight .brand b{font-size:15px}
 header.site.tight .brand svg{width:40px;height:40px}
 header.site.tiny .brand span{display:none}
 @media (max-width:1000px){
+  .top .topinfo>span+span{margin-left:12px;padding-left:12px}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
