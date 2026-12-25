@@ -197,7 +197,7 @@ function head({ lang, title, description, canonical, alternates, og, robots, pre
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${gtmHead()}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${robots ? `<meta name="robots" content="${robots}">\n` : ""}${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt}<meta property="og:type" content="website">
+${robots ? `<meta name="robots" content="${robots}">\n` : ""}${canonical === O + "/" && site.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(site.googleSiteVerification)}">\n` : ""}${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Seven Stars Movers">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:locale:alternate" content="${OG_LOCALE[lang === "en" ? "zh" : "en"]}">

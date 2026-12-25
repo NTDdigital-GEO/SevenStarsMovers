@@ -67,6 +67,11 @@ them to call. Every `tel:` click sends `click_to_call`.
   the Turnstile widget and form-mailer's allowed hosts. Otherwise the form cannot be sent from it.
 - Without JavaScript the form posts to `/api/quote`, where `src/worker.js` asks the visitor to call.
 
+## Google Search Console
+
+`googleSiteVerification` in `src/site.json` puts the ownership tag on the home page. Keep it: Search Console
+loses access to the site if the tag is removed.
+
 ## Analytics
 
 Fill in `src/site.json` → `analytics` and rebuild:
