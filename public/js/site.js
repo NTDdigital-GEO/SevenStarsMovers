@@ -187,6 +187,43 @@
       ok.classList.toggle('err', err);
       ok.hidden = false;
     };
+    // The browser writes its own "fill out this field" messages in its own language, so use the page's language
+    f.querySelectorAll('input[required]').forEach(i => {
+      i.addEventListener('invalid', () => i.setCustomValidity(i.validity.valueMissing
+        ? (zh ? '請填寫這一欄。' : 'Please fill out this field.')
+        : (zh ? '請輸入完整的電話號碼。' : 'Please enter a full phone number.')));
+      i.addEventListener('input', () => i.setCustomValidity(''));
+    });
+    // English page: month and day lists. A date input shows its text and calendar in the browser's language.
+    const month = f.querySelector('[data-month]'), day = f.querySelector('[data-day]');
+    if (month && day) {
+      const now = new Date(), date = f.elements['Move date'];
+      for (let i = 0; i < 12; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        month.add(new Option(d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`));
+      }
+      const save = () => {
+        date.value = !month.value ? '' : day.value ? `${month.value}-${day.value}` : `${month.selectedOptions[0].text}, any day`;
+      };
+      const fillDays = () => {
+        const keep = day.value;
+        day.length = 1;
+        day.disabled = !month.value;
+        if (month.value) {
+          const [y, m] = month.value.split('-').map(Number);
+          const first = month.selectedIndex === 1 ? now.getDate() : 1; // this month: from today on
+          for (let n = first; n <= new Date(y, m, 0).getDate(); n++) {
+            day.add(new Option(new Date(y, m - 1, n).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), String(n).padStart(2, '0')));
+          }
+          day.value = keep;
+          if (day.selectedIndex < 0) day.selectedIndex = 0;
+        }
+        save();
+      };
+      month.addEventListener('change', fillDays);
+      day.addEventListener('change', save);
+      f.addEventListener('reset', () => setTimeout(fillDays)); // after the browser has cleared the lists
+    }
     f.addEventListener('submit', e => {
       e.preventDefault();
       ok.hidden = true;
