@@ -4,8 +4,32 @@
     {
       "name": "site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": [".claude/serve.py", "8766"],
+      "runtimeArgs": [
+        ".claude/serve.py",
+        "8766"
+      ],
       "port": 8766
+    },
+    {
+      "name": "worker",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "cf",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "worker-built",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
+      "port": 4173
     }
   ]
 }

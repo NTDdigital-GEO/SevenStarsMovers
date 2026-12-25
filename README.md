@@ -40,8 +40,8 @@ npm run build
   `src/partials/sprite.svg` holds the icons and the logo.
 - `scripts/build.mjs` — puts each page together with its search tags (title, description, canonical,
   hreflang, Open Graph), structured data (MovingCompany, FAQPage from the page's own questions,
-  BreadcrumbList, the rates as Service offers), and writes `404.html`, `sitemap.xml`, `robots.txt` and
-  `llms.txt`. It stops with a list of problems if a page has no or two `<h1>`, an image has no size,
+  BreadcrumbList, the rates as Service offers), and writes `404.html`, `zh/404.html` (shown for missing
+  pages under `/zh/`), `sitemap.xml`, `robots.txt` and `llms.txt`. `{{YEAR}}` in a partial becomes the year of the build. It stops with a list of problems if a page has no or two `<h1>`, an image has no size,
   a link points to a missing file or anchor, or an internal "to confirm" note is left on a page.
 
 Edited directly (not generated): `public/css/site.css`, `public/js/site.js`, `public/_headers`,
@@ -50,7 +50,8 @@ and the images and videos in `public/assets/`.
 - `public/assets/img/og/` — 1200×630 images for link previews, one per page.
 - `public/assets/video/` — the four videos, hosted with the site. `piano-hero.mp4` is a silent montage of the signed-Steinway move, cut so the family is not shown. `hero.mp4` is compressed to 1.8 MB.
   Phones, data saver and reduced-motion visitors only get the still image; on desktop the video starts
-  after the page has loaded.
+  after the page has loaded. Requests for `/assets/video/*` go through `src/worker.js`, because Safari only
+  plays a video it can ask for in parts (Range requests) and static files alone always send the whole file.
 - The header measures itself (`fit()` in `site.js`): when the menu would touch the logo or buttons it
   hides the phone number, then switches to the menu button, then shortens the logo on small phones.
 
@@ -59,8 +60,8 @@ and the images and videos in `public/assets/`.
 Both forms are sent by the shared **form-mailer** Worker in the **NTD Digital** Cloudflare account
 (site id `sevenstarsmovers`). Its `embed.js`, loaded by every page, adds the Turnstile check, sends the
 form, and form-mailer saves the lead and emails info@sevenstarsmovers.com. `public/js/site.js` shows the
-page's own messages: on success it thanks the visitor and sends `generate_lead`; if sending fails it asks
-them to call. Every `tel:` click sends `click_to_call`.
+page's own messages: on success it thanks the visitor and sends `generate_lead` and `lead`; if sending fails
+it asks them to call. Every `tel:` click sends `click_to_call`.
 
 - A field's `name` is the label shown in the email. form-mailer requires `Name` and `Phone`.
 - A new address for this site (such as the real domain) must be added in two places in NTD Digital:
@@ -77,8 +78,9 @@ loses access to the site if the tag is removed.
 Fill in `src/site.json` → `analytics` and rebuild:
 
 - `gtm`: the Google Tag Manager container (`GTM-…`), on every page. Add GA4 and Google Ads tags inside
-  Tag Manager; no site change is needed. The site sends two dataLayer events to use as triggers:
-  `generate_lead` (quote sent) and `click_to_call` (phone link tapped).
+  Tag Manager; no site change is needed. The site sends these dataLayer events to use as triggers:
+  `generate_lead` and `lead` (quote sent; `lead` is the name the container's form tag listens for) and
+  `click_to_call` (phone link tapped).
 - `ga4`: only if you are not using Tag Manager for GA4, or visits are counted twice. The GA4 measurement ID (`G-…`).
 - `adsLeadSendTo`: the Google Ads lead conversion (`AW-…/…`). Fired when a quote is sent.
 
@@ -90,8 +92,9 @@ Mark `generate_lead` and `click_to_call` as key events in GA4.
 npm run preview
 ```
 
-Then open http://localhost:8766. This serves the pages only; to try the quote form's Worker as well,
-run `npm run dev` (http://localhost:5173).
+Then open http://localhost:8766. This serves the pages only; to try the Worker as well, run `npm run dev`
+(http://localhost:5173). To test what a deploy will really serve (the headers in `public/_headers`, the
+videos' Range answers), run `npx cf build` and then `npx vite preview` (http://localhost:4173).
 
 ## Deploy to Cloudflare
 
@@ -128,6 +131,9 @@ addresses are public but marked noindex; `previewUrls` in `cloudflare.config.ts`
 `sevenstarsmovers.com`, so the workers.dev test address stays out of Google while the real domain
 can be indexed. The canonical address is `https://www.sevenstarsmovers.com`; when the domain is moved
 here, redirect `sevenstarsmovers.com` to `www`.
+
+`public/_headers` also sets the security headers for every page and lets browsers keep the files in
+`/assets/` for a day. Pages, CSS and JS are checked on every visit, so a deploy shows at once.
 
 `public/_redirects` sends the old Wix addresses (`/home-1`, `/plans-pricing`, …) to the matching new pages.
 Edit it by hand; the build does not touch it.

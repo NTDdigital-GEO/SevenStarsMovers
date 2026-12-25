@@ -20,7 +20,8 @@ const problems = [];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const decode = (s) => s.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 const text = (h) => decode(h.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
-const partial = (lang, name) => read(src("partials", lang, `${name}.html`)).trimEnd();
+// {{YEAR}} in a partial is the year of the build (the footer's copyright line)
+const partial = (lang, name) => read(src("partials", lang, `${name}.html`)).trimEnd().replaceAll("{{YEAR}}", new Date().getFullYear());
 const sprite = read(src("partials", "sprite.svg")).trimEnd();
 const ogImage = (p) => `/assets/img/og/og-${p.ogKey || p.key}.jpg`;
 // <!--if:gtm-->…<!--/if:gtm-->, <!--if:ga4-->…, <!--if:ads-->…, <!--if:!tracking-->…: kept only when site.json analytics match
@@ -357,22 +358,39 @@ for (const page of site.pages) {
 }
 
 // ---------- 404 ----------
+// Cloudflare serves the nearest 404.html: /zh/404.html for missing pages under /zh/, /404.html for the rest.
 {
-  const content = ` <section class="hero">
+  const page = (h1, h1Other, lines, buttons) => ` <section class="hero">
   <div class="wrap">
    <div class="head" style="max-width:760px">
-    <h1>Page not found <span lang="zh-Hant" style="display:block;font-size:.6em;margin-top:10px">找不到這個頁面</span></h1>
-    <p class="lead">The page may have moved. Start from the home page, or call us at (510) 606-6789.</p>
-    <p class="lead" lang="zh-Hant">頁面可能已經搬家了。請回到首頁，或撥中文專線 (510) 255-6789。</p>
-    <div class="btns"><a class="btn" href="/">Home page</a><a class="btn line" href="/zh/">中文首頁</a></div>
+    <h1>${h1} ${h1Other}</h1>
+${lines.map((l) => `    ${l}`).join("\n")}
+    <div class="btns">${buttons}</div>
    </div>
   </div>
  </section>`;
-  const html =
-    head({ lang: "en", title: "Page not found — Seven Stars Movers", description: "This page could not be found.", robots: "noindex", og: ogImage(site.pages[0]) }) +
-    "\n" +
-    body("en", "/404", null, "/zh/", content);
-  writeFileSync(out("404.html"), html);
+  const small = 'style="display:block;font-size:.6em;margin-top:10px"';
+  const en = page(
+    "Page not found",
+    `<span lang="zh-Hant" ${small}>找不到這個頁面</span>`,
+    ['<p class="lead">The page may have moved. Start from the home page, or call us at (510) 606-6789.</p>', '<p class="lead" lang="zh-Hant">頁面可能已經搬家了。請回到首頁，或撥中文專線 (510) 255-6789。</p>'],
+    '<a class="btn" href="/">Home page</a><a class="btn line" href="/zh/">中文首頁</a>',
+  );
+  const zh = page(
+    "找不到這個頁面",
+    `<span lang="en" ${small}>Page not found</span>`,
+    ['<p class="lead">頁面可能已經搬家了。請回到首頁，或撥中文專線 (510) 255-6789。</p>', '<p class="lead" lang="en">The page may have moved. Start from the home page, or call us at (510) 606-6789.</p>'],
+    '<a class="btn" href="/zh/">回首頁</a><a class="btn line" href="/">English home page</a>',
+  );
+  const og = ogImage(site.pages[0]);
+  writeFileSync(
+    out("404.html"),
+    head({ lang: "en", title: "Page not found — Seven Stars Movers", description: "This page could not be found.", robots: "noindex", og }) + "\n" + body("en", "/404", null, "/zh/", en),
+  );
+  writeFileSync(
+    out("zh", "404.html"),
+    head({ lang: "zh", title: "找不到這個頁面｜七星搬運", description: "找不到這個頁面。", robots: "noindex", og }) + "\n" + body("zh", "/zh/404", null, "/", zh),
+  );
 }
 
 // ---------- sitemap, robots, llms ----------
@@ -431,5 +449,5 @@ if (problems.length) {
   console.error("Build finished with problems:\n- " + problems.join("\n- "));
   process.exitCode = 1;
 } else {
-  console.log(`Built ${site.pages.length * LANGS.length} pages, 404.html, sitemap.xml, robots.txt and llms.txt.`);
+  console.log(`Built ${site.pages.length * LANGS.length} pages, 404.html, zh/404.html, sitemap.xml, robots.txt and llms.txt.`);
 }

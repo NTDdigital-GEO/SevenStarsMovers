@@ -2,9 +2,19 @@
 # Absolute-URL rules run after "/*", so they can remove the header again for the real domain.
 /*
   X-Robots-Tag: noindex
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
 
 https://www.sevenstarsmovers.com/*
   ! X-Robots-Tag
 
 https://sevenstarsmovers.com/*
   ! X-Robots-Tag
+
+# Photos and videos keep their file names when they are replaced, so browsers may reuse them for a day,
+# and for up to a week more while they fetch the new copy in the background.
+# Pages, CSS and JS are checked on every visit, so a deploy shows at once.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

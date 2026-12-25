@@ -240,6 +240,8 @@
         ? `謝謝${name ? '，' + name : ''}！我們已收到您的資料，會盡快與您聯絡。急著預約請直接撥中文專線 ${phone}。`
         : `Thanks${name ? ', ' + name : ''}! We've got your details and will contact you soon. In a hurry? Call ${phone}.`, false);
       track('generate_lead', { form_id: f.id, language: zh ? 'zh' : 'en', page_location: location.href });
+      // The GTM container's form tag (GA4 event form_submit_all) fires on a dataLayer event named "lead"
+      (window.dataLayer = window.dataLayer || []).push({ event: 'lead', form_id: f.id, language: zh ? 'zh' : 'en' });
       if (window.SSM && window.SSM.adsLeadSendTo && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: window.SSM.adsLeadSendTo });
     });
     f.addEventListener('ntd-form:error', e => {
