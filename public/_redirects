@@ -13,3 +13,40 @@
 /refund-policy/ /terms-of-service/ 301
 /accessibility-statement /accessibility/ 301
 /accessibility-statement/ /accessibility/ 301
+
+# Short names people may type or link to.
+/privacy /privacy-policy/ 301
+/privacy/ /privacy-policy/ 301
+/zh/privacy /zh/privacy-policy/ 301
+/zh/privacy/ /zh/privacy-policy/ 301
+/terms /terms-of-service/ 301
+/terms/ /terms-of-service/ 301
+/zh/terms /zh/terms-of-service/ 301
+/zh/terms/ /zh/terms-of-service/ 301
+/contact /quote/ 301
+/contact/ /quote/ 301
+/zh/contact /zh/quote/ 301
+/zh/contact/ /zh/quote/ 301
+
+# Pages without the last slash: permanent (301). Cloudflare would send a temporary 307. npm run build checks this list.
+/zh /zh/ 301
+/services /services/ 301
+/zh/services /zh/services/ 301
+/rates /rates/ 301
+/zh/rates /zh/rates/ 301
+/local-moving /local-moving/ 301
+/zh/local-moving /zh/local-moving/ 301
+/piano-moving /piano-moving/ 301
+/zh/piano-moving /zh/piano-moving/ 301
+/last-minute-movers /last-minute-movers/ 301
+/zh/last-minute-movers /zh/last-minute-movers/ 301
+/about /about/ 301
+/zh/about /zh/about/ 301
+/quote /quote/ 301
+/zh/quote /zh/quote/ 301
+/privacy-policy /privacy-policy/ 301
+/zh/privacy-policy /zh/privacy-policy/ 301
+/terms-of-service /terms-of-service/ 301
+/zh/terms-of-service /zh/terms-of-service/ 301
+/accessibility /accessibility/ 301
+/zh/accessibility /zh/accessibility/ 301

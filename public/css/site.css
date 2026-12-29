@@ -333,7 +333,7 @@ form.q .btn:disabled{opacity:.6;cursor:wait}
 /* footer */
 footer.site{background:var(--sun-xl);border-top:6px solid var(--sun)}
 footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:32px;padding-block:56px 28px}
-footer h4{margin:0 0 12px;font-size:15px}
+footer h2,html[lang=zh-Hant] footer h2{margin:0 0 12px;font-size:15px;line-height:inherit;letter-spacing:normal;font-weight:700}
 footer p,footer li{font-size:15px;color:var(--mut)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:var(--ink);text-decoration:none;font-weight:600}

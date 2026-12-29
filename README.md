@@ -81,6 +81,9 @@ Fill in `src/site.json` → `analytics` and rebuild:
   Tag Manager; no site change is needed. The site sends these dataLayer events to use as triggers:
   `generate_lead` and `lead` (quote sent; `lead` is the name the container's form tag listens for) and
   `click_to_call` (phone link tapped).
+- `metaPixel`: the Meta Pixel ID that the Tag Manager container loads. It only turns on the Meta paragraphs in the
+  Privacy Policy; clear it if the Pixel is removed from Tag Manager. The policy says Meta may receive hashed contact
+  details from the quote form, because the Pixel has automatic advanced matching on: edit that if it is turned off.
 - `ga4`: only if you are not using Tag Manager for GA4, or visits are counted twice. The GA4 measurement ID (`G-…`).
 - `adsLeadSendTo`: the Google Ads lead conversion (`AW-…/…`). Fired when a quote is sent.
 
@@ -145,7 +148,7 @@ Edit it by hand; the build does not touch it.
 - Add sevenstarsmovers.com and www.sevenstarsmovers.com to Turnstile and form-mailer (above), send a test quote, and add the GA4 / Google Ads IDs.
 - Have the client review the Privacy Policy, Terms of Service and Accessibility pages. The Privacy Policy's
   Google Analytics and Google Ads paragraphs appear by themselves once those IDs are in `src/site.json`
-  (the `<!--if:gtm-->`, `<!--if:ga4-->` and `<!--if:ads-->` blocks in the page source). The Terms cover the website only;
+  (the `<!--if:gtm-->`, `<!--if:meta-->`, `<!--if:ga4-->` and `<!--if:ads-->` blocks in the page source). The Terms cover the website only;
   the real moving terms are in the client's written estimate and moving agreement.
 - Add captions to the videos (the Accessibility page lists their absence as a known limitation).
 - After launch: submit `sitemap.xml` in Google Search Console, run PageSpeed Insights on the home and

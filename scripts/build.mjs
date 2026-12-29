@@ -24,8 +24,8 @@ const text = (h) => decode(h.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim(
 const partial = (lang, name) => read(src("partials", lang, `${name}.html`)).trimEnd().replaceAll("{{YEAR}}", new Date().getFullYear());
 const sprite = read(src("partials", "sprite.svg")).trimEnd();
 const ogImage = (p) => `/assets/img/og/og-${p.ogKey || p.key}.jpg`;
-// <!--if:gtm-->…<!--/if:gtm-->, <!--if:ga4-->…, <!--if:ads-->…, <!--if:!tracking-->…: kept only when site.json analytics match
-const flags = { gtm: !!(site.analytics && site.analytics.gtm), tracking: !!(site.analytics && (site.analytics.gtm || site.analytics.ga4)), ga4: !!(site.analytics && site.analytics.ga4), ads: !!(site.analytics && site.analytics.ga4 && site.analytics.adsLeadSendTo) };
+// <!--if:gtm-->…<!--/if:gtm-->, <!--if:meta-->…, <!--if:ga4-->…, <!--if:ads-->…, <!--if:!tracking-->…: kept only when site.json analytics match
+const flags = { gtm: !!(site.analytics && site.analytics.gtm), meta: !!(site.analytics && site.analytics.gtm && site.analytics.metaPixel), tracking: !!(site.analytics && (site.analytics.gtm || site.analytics.ga4)), ga4: !!(site.analytics && site.analytics.ga4), ads: !!(site.analytics && site.analytics.ga4 && site.analytics.adsLeadSendTo) };
 const conditionals = (h) => h.replace(/<!--if:(!?)(\w+)-->\n?([\s\S]*?)<!--\/if:\1\2-->\n?/g, (m, not, k, body) => (!!flags[k] !== !!not ? body : ""));
 
 function write(path, body) {
@@ -183,6 +183,13 @@ function analytics() {
 <script>window.SSM=${cfg};window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(a.ga4)});${a.adsLeadSendTo ? `gtag('config',${JSON.stringify(a.adsLeadSendTo.split("/")[0])});` : ""}</script>`;
 }
 
+// The Chinese font, on Chinese pages only. Its stylesheet is large, so it loads without holding up the page:
+// text shows at once in the device's own Chinese font, then switches.
+const ZH_FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap";
+const zhFont = `<link rel="stylesheet" href="${ZH_FONT}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${ZH_FONT}"></noscript>
+`;
+
 function head({ lang, title, description, canonical, alternates, og, robots, preload, ld }) {
   const alt = alternates
     ? `<link rel="alternate" hreflang="en" href="${alternates.en}">
@@ -214,8 +221,8 @@ ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta pro
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-${/* the Chinese font only on Chinese pages: its stylesheet is large */ ""}<link href="https://fonts.googleapis.com/css2?${lang === "zh" ? "family=Noto+Sans+TC:wght@400;500;700;900&" : ""}family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+${lang === "zh" ? zhFont : ""}<link rel="stylesheet" href="/css/site.css">
 ${preload ? `<link rel="preload" as="image" href="${preload}" fetchpriority="high">\n` : ""}${ld ? ld + "\n" : ""}${analytics()}</head>`;
 }
 
@@ -355,6 +362,13 @@ for (const page of site.pages) {
     if (lang === "en" && (n < 120 || n > 165)) problems.push(`${p.path}: description is ${n} characters`);
     write(p.path, html);
   }
+}
+
+// ---------- redirects ----------
+// Each address without its last slash needs a 301 in public/_redirects (Cloudflare's own redirect is a temporary 307)
+{
+  const lines = new Set(read(out("_redirects")).split("\n").map((l) => l.trim()));
+  for (const path of site.pages.flatMap((p) => LANGS.map((l) => p[l].path))) if (path !== "/" && !lines.has(`${path.slice(0, -1)} ${path} 301`)) problems.push(`_redirects: no "${path.slice(0, -1)} ${path} 301"`);
 }
 
 // ---------- 404 ----------

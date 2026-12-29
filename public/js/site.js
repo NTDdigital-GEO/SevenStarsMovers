@@ -88,6 +88,9 @@
   let raf = 0;
   addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
   if (document.fonts) document.fonts.ready.then(fit);
+  // the Chinese font arrives after the page is shown, so measure again when it does
+  // (not while the phone menu is open: that would close it)
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (!nav.classList.contains('open')) fit(); });
 
   menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   dds.forEach(d => {

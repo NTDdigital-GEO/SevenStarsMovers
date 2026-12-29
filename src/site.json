@@ -3,6 +3,7 @@
   "googleSiteVerification": "uIYxu4BMk4PmHLAvmKRtebHKiYjUoDRVgODH6k5fi8Y",
   "analytics": {
     "gtm": "GTM-TN2HK6JH",
+    "metaPixel": "1266479944334871",
     "ga4": "",
     "adsLeadSendTo": ""
   },
@@ -88,7 +89,7 @@
       "zh": {
         "path": "/zh/rates/",
         "nav": "收費方案",
-        "title": "灣區搬家收費方案：2 位師傅＋卡車每小時 $100 起｜七星搬運",
+        "title": "灣區搬家收費：2 人＋卡車每小時 $100 起｜七星搬運",
         "description": "七星搬運收費方案：經濟方案 2 位師傅＋26 呎卡車每小時 $100，標準方案 3 位師傅每小時 $135，最低 2 小時，搬家材料免費，不加價、沒有隱藏費用。"
       }
     },
@@ -104,7 +105,7 @@
       "zh": {
         "path": "/zh/local-moving/",
         "nav": "本地與加州搬家",
-        "title": "灣區本地搬家與加州長途｜七星搬運",
+        "title": "灣區本地搬家、加州長途｜每小時 $100 起｜七星搬運",
         "description": "灣區本地搬家與加州長途：公寓、聯排別墅、獨立屋、倉庫和 U-Box 卸貨都能搬，每件家具都包好、拆開的家具在新家裝回，每小時 $100 起。"
       }
     },
@@ -130,7 +131,7 @@
       "en": {
         "path": "/last-minute-movers/",
         "nav": "Last-minute movers",
-        "title": "Last-minute movers in Fremont & San Jose — Seven Stars Movers",
+        "title": "Last-minute movers, Fremont & San Jose — Seven Stars Movers",
         "description": "Last-minute movers in Fremont, San Jose and the Bay Area. Call and we check today's schedule while you're on the phone, and tell you straight away if we can't."
       },
       "zh": {
@@ -168,7 +169,7 @@
       "zh": {
         "path": "/zh/quote/",
         "nav": "免費報價",
-        "title": "免費搬家估價｜七星搬運",
+        "title": "灣區搬家免費估價｜附書面報價｜七星搬運",
         "description": "七星搬運免費搬家估價：填五個欄位或直接打電話，我們會建議人數和車型，並提供書面估價，不收任何費用、沒有義務。中文專線 (510) 255-6789。"
       }
     },
